@@ -15,20 +15,22 @@ This is the recommended route for most people. The rest of this guide is for whe
 
 ## Helion
 
-**[Helion](https://helion.sourceforge.net/)** is a source port built from the ground up in C#. It has a Vulkan renderer, performs well on modest hardware, and has experimental mod compatibility.
+**[Helion](https://github.com/Helion-Engine/Helion)** is a Doom engine written in C# with a focus on performance. It requires OpenGL 3.3 and supports vanilla, Boom, MBF, MBF21 and ID24 content, with partial UDMF support. Check the mod’s engine requirements before choosing it.
 
 ### Latest release
 
-Grab it from the [Helion releases page on GitHub](https://github.com/Helion-Engine-Helion/Helion/releases).
+Grab it from the [Helion releases page on GitHub](https://github.com/Helion-Engine/Helion/releases).
 
 | Platform | Package |
 |----------|---------|
-| **Windows** | `Helion-win-x64.zip` |
-| **Linux** | `Helion-linux-x64.tar.gz` |
+| **Windows** | Windows x64 ZIP (`win-x64_AOT` or `win-x64_SelfContained`) |
+| **Linux** | Linux AppImage or x64 ZIP (`linux-x64_AOT` or `linux-x64_SelfContained`) |
+
+Helion also publishes macOS ARM64 ZIPs for Apple Silicon. Install those manually and add the executable under **Settings → Source Ports**; the app’s Helion download picker currently supports Windows and Linux only. Package names include the release version and may change.
 
 ## UZDoom
 
-UZDoom is the most actively developed source port. It is a fork of GZDoom that adds **Vulkan** rendering and experimental features, and follows its own rapid release cycle.
+[UZDoom](https://github.com/UZDoom/UZDoom) is based on GZDoom and provides advanced rendering and scripting for Doom-engine games. Choose the engine and version recommended by the mod author.
 
 ### Latest release
 
@@ -36,9 +38,9 @@ Head to the [UZDoom releases page on GitHub](https://github.com/UZDoom/UZDoom/re
 
 | Platform | Package |
 |----------|---------|
-| **Windows** | `uzdoom-*-windows.zip` |
-| **macOS** | `uzdoom-*-macos.dmg` |
-| **Linux** | `uzdoom-*-linux-x86_64.tar.xz` |
+| **Windows** | Windows x86_64 ZIP |
+| **macOS** | macOS DMG (check the available CPU architecture) |
+| **Linux** | Linux x86_64 AppImage |
 
 ### Getting an older version
 
@@ -53,7 +55,7 @@ Older releases are fully accessible from GitHub, just not organized in a browsab
 
 ## GZDoom
 
-GZDoom has been the standard source port for years and is what most existing mods target. Development has slowed, but it stays essential because many classic mods require a **specific older version** to work correctly. GZDoom's maintainers keep an archive of every release going back years.
+[GZDoom](https://github.com/ZDoom/gzdoom) is a source port used by many Doom mods. Some mods require a **specific older version**, so check their instructions before downloading.
 
 ### Latest release
 
@@ -61,13 +63,13 @@ Grab it from the [GZDoom releases page on GitHub](https://github.com/ZDoom/gzdoo
 
 | Platform | Package |
 |----------|---------|
-| **Windows** | `gzdoom-xx-x-x-Windows-64bit.zip` |
-| **macOS** | `gzdoom-xx-x-x-macOS.dmg` |
-| **Linux** | `gzdoom-xx-x-x-Linux.tar.xz` (AppImage also available) |
+| **Windows** | Windows ZIP (check the available CPU architecture) |
+| **macOS** | macOS DMG |
+| **Linux** | Linux package or portable archive (formats vary by release) |
 
 ### Getting an older version (the archive)
 
-GZDoom's developers run a full directory listing of every binaries build going back years on their official site:
+GZDoom provides an archive of older binaries on its official site:
 
 **[https://zdoom.org/files/gzdoom/bin/](https://zdoom.org/files/gzdoom/bin/)**
 
@@ -77,13 +79,13 @@ This is the place to go when:
 - A newer release introduced a **regression** on your setup.
 - You are **testing across versions** for compatibility.
 
-The directory lists every numbered release as a subfolder (e.g. `g4-12-2/`, `g4-11-3/`, `g4-10-0/`). Inside each you will find the same platform packages as the latest release. Browse to the version you need, download the archive, and extract it anywhere on your system.
+Browse the available files for the version and operating system you need. You can also look through older releases on GitHub. Package formats and supported architectures vary by release.
 
 > **Tip:** You can keep multiple versions of both UZDoom and GZDoom installed at the same time. Add each as a separate source port in UAC Launch Control and pick which one to use per protocol. See the [Manage Source Ports](/guides/source-ports/) guide.
 
 ## Verifying your download
 
-Once downloaded, extract the archive and look for the source port executable:
+Choose a package matching both your operating system and CPU architecture. Filenames change between releases; the package descriptions above are a guide, not exact filenames. Extract archives or mount a DMG, then locate the source port executable:
 
 | Platform | Executable |
 |----------|-----------|

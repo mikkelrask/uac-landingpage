@@ -24,6 +24,8 @@ Navigate to the **Install** page and switch to the **Mod Files** tab. This is yo
    - **Settings File**. If the mod comes with a suggested `settings.cfg`, you can link it here. A copy is created for each protocol using this mod, so tweaks in one session do not bleed into others.
 3. Click **Add to Catalog**. The system will copy the file to your mods directory with an MD5 hash-based filename to prevent collisions, and register it in the catalog.
 
+If the file has the same MD5 hash as an entry already in your catalog, the app reuses that entry and its stored file. Renaming a copy does not create a second catalog entry or another stored copy.
+
 The file is now available in the catalog and can be assigned to any **Protocol** via the **Mod File Selector** dropdown on the Install page.
 
 ### Via the Install form directly
@@ -39,7 +41,7 @@ On the **Configuration** tab of the Install page, you can also add files on-the-
 Back in the **Mod Files** tab:
 
 - Click the **pencil icon** (`✏️`) on any row to edit the entry's name, version, URL, category, or load order.
-- Click the **trash icon** (`🗑️`) to remove a file from the catalog entirely. A confirmation dialog lets you choose whether to also **delete the file from disk**.
+- Click the **trash icon** (`🗑️`) to remove a file from the catalog entirely. A confirmation dialog lets you choose whether to also **delete the file from disk**. The result message confirms whether the file was deleted, was already missing, or could not be deleted. If disk deletion fails, the catalog entry is still removed; remove the remaining file manually if needed.
 
 ### UAC Registry Lookup
 

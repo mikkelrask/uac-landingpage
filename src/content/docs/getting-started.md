@@ -53,3 +53,5 @@ Click **Create protocol** when done. A notification confirms the protocol was cr
 - Click **Launch** to start.
 - The **search** bar at the top filters your protocols, catalogue mod files, and searches the online **UAC Registry**, all in one place.
 - **Sort** the grid by **Last Played**, **Playtime**, **Creation date**, or **A–Z** with the dropdown in the top right.
+
+Click the **Guy, Doom** badge in the top bar to view your rank, achievements and total playtime. See [Player Progress and Playtime](/guides/player-progress/).

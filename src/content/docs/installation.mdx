@@ -2,7 +2,6 @@
 title: Installation
 description: Install UAC Launch Control on Windows, macOS, or Linux.
 ---
-import { Aside } from '@astrojs/starlight/components';
 
 **UAC Launch Control** is available for **[Windows](#windows)**, **[macOS](#macos)** and **[Linux](#linux)**.
 
@@ -32,7 +31,7 @@ Under **Assets** find the release ending with `.dmg`.
 ![Drag and drop UAC Launch Control.App to Applications](/macos-drag-to-applications.png)
 
 #### _"UAC Launch Control Is Damaged and Can’t Be Opened. You Should Move It To The Trash"_
-This is Apple's way of saying ["this app is not from our App Store"](https://discussions.apple.com/thread/253714860?answerId=257037956022&sortBy=rank).
+The macOS build is unsigned and not notarized. Gatekeeper may block it or report that it is damaged. Download it from the project’s GitHub Releases page before removing its quarantine attribute; a damaged warning can also indicate a corrupt download.
 
 If you experience this error when opening **UAC Launch Control**, you need to unquarantine it.  
 
@@ -58,7 +57,13 @@ On Linux you have different options, depending on your Linux distro and what you
 The **recommended way** is to use the `AppImage` from the **[Releases](https://github.com/mikkelrask/uaclaunchcontrol/releases)** page. It is a single self-contained file that needs no installation and updates itself from within the app.
 
 1. Scroll down to **Assets** and click the `.AppImage` version.  
-2. When the download finishes, double-click the AppImage to open the application.
+2. Make the downloaded file executable: right-click it, open **Properties → Permissions**, and enable execution, or run:
+
+```sh
+chmod +x /PATH/TO/DOWNLOAD/uac-launch-control-*-linux-x64.AppImage
+```
+
+3. Double-click the AppImage to open the application.
 
 ### Ubuntu/Debian/PopOS/Mint
 
@@ -78,8 +83,7 @@ If you are unsure about `/PATH/TO/DOWNLOAD/`, type the first part of the command
 
 ### Arch/CachyOS/Manjaro
 
-<Aside>Note: AUR version is currently not up to date due to the [AUR pushes are disabled](https://lists.archlinux.org/archives/list/aur-general@lists.archlinux.org/message/YPJ3FQYJTJXXY3RUXCYLMHUKHLIUNVFF/) for all package maintainers.</Aside>
-A prebuilt binary has been released on the AUR, that always follows the builds here on GitHub.
+The community-maintained [uac-launch-control-bin AUR package](https://aur.archlinux.org/packages/uac-launch-control-bin) installs the prebuilt Linux application. Check its package version against the latest GitHub release before installing: AUR updates may lag behind a new release. Use the AppImage if you need a newer version immediately.
 
 1. Install with any **AUR-helper**, i.e `yay` or `paru`.
 
@@ -88,7 +92,7 @@ A prebuilt binary has been released on the AUR, that always follows the builds h
 yay -S uac-launch-control-bin
 
 # If you use paru
-paru uac-launch-control-bin
+paru -S uac-launch-control-bin
 ```
 
 Alternatively you can also download the `PKGBUILD` from the AUR and install it manually, if you don't use a helper.

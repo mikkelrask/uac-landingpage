@@ -7,13 +7,13 @@ A little about the technical details of the **UAC Launch Control** app. If you w
 
 You can also check out the more detailed explanation about the project and its structure on **[DeepWiki](https://deepwiki.com/mikkelrask/uaclaunchcontrol)**.
 
-> **Note:** This document gets updated frequently during early development. If you run into any trouble, please open an issue or reach out.
+> If you find documentation that differs from the application, please open an issue with the application version and the affected instructions.
 
 ## Architecture
 
 ### Technology Stack
 
-- **Frontend**: React + TypeScript + TailwindCSS v3
+- **Frontend**: React 19 + TypeScript + TailwindCSS v3
 - **Backend**: Express.js API server
 - **Desktop**: Electron with electron-vite
 - **Build Tool**: Vite (for the renderer)
@@ -33,7 +33,16 @@ uaclaunchcontrol/
 │   │   └── server/
 │   │       ├── index.ts      # Server setup (port 7666), CORS, logging
 │   │       ├── routes.ts     # REST API endpoints
-│   │       ├── storage.ts    # JSON file persistence + WAD file watcher
+│   │       ├── storage/      # JSON persistence, imports and WAD synchronization
+│   │       │   ├── index.ts          # Public storage exports
+│   │       │   ├── core.ts           # Initialization, settings, paths and hashing
+│   │       │   ├── paths.ts          # Storage locations
+│   │       │   ├── doom-versions.ts  # Base-game scans and WAD watcher
+│   │       │   ├── wad-identity.ts   # Content identification and ordering
+│   │       │   ├── mod-catalog.ts    # Catalog imports, reuse and deletion
+│   │       │   ├── protocols.ts      # Protocol configuration persistence
+│   │       │   ├── archive-io.ts     # Archive scanning and extraction
+│   │       │   └── image-resize.ts   # Image resizing
 │   │       └── services/
 │   │           ├── fileService.ts     # File system operations
 │   │           ├── freedoomService.ts # FreeDoom manifest fetch + download
@@ -64,7 +73,7 @@ uaclaunchcontrol/
 ### Data Flow
 
 1. **Electron (Main)** starts and spawns the Express API server on port `7666`.
-2. **Express Server** manages JSON file storage at `~/.config/uac/`:
+2. **Express Server**, bound to `127.0.0.1` with CORS restricted to the app origins, manages JSON file storage at `~/.config/uac/`:
    - `settings.json`: App settings (paths, preferences)
    - `doomVersions.json`: Configured Doom versions/WADs
    - `modFileCatalogue.json`: Catalog of available mod files
@@ -78,7 +87,7 @@ uaclaunchcontrol/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22 LTS (the version used by CI)
 - npm or pnpm
 - GZDoom (or similar source port) installed on your system
 
@@ -143,8 +152,14 @@ All application data is stored in `~/.config/uac/`:
 │   ├── 1.json
 │   ├── 2.json
 │   └── ...
-├── images/                 # Screenshots and downloaded images
-└── saves/                  # Game save files (per-mod, optional)
+├── data/
+│   ├── images/             # Imported/downloaded images
+│   └── cfgs/               # Per-protocol engine configuration copies
+├── logs/                   # Latest console output per protocol (<id>.log)
+├── playerData.json         # Player statistics, rank and achievements
+├── freedoom/               # Downloaded FreeDoom/FreeDM IWADs
+├── .first-run-complete     # First-run completion marker
+└── saves/                  # Default game save directory
 ```
 
 ### Default Settings
