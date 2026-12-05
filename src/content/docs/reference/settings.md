@@ -5,6 +5,8 @@ description: Configure appearance, storage, source ports and base games in UAC L
 
 Open Settings with the cog in the header or press `Ctrl + .` (`Cmd + .` on macOS). Its sections are **General**, **Paths**, **Source Ports**, **Base games**, and **Theme lab**.
 
+![Settings with General, Paths, Source Ports, Base games, Theme lab and Apply Changes](/screenshot-settings.png)
+
 ## Saving changes
 
 Edits across sections stay in a draft until you click **Apply Changes**. You can move between sections before applying. **Cancel** or closing the dialog discards those edits. The theme and UI scale preview while you edit and return to their saved values if you cancel.
@@ -35,7 +37,7 @@ The update strip lets you check for application updates manually. For installati
 
 ## Paths
 
-Type a directory or choose it with the folder control. The defaults are:
+Use **Browse…** to select a folder, or **Edit path** to type one and **Done** to finish that draft. **Use default** restores a customised path. Save the changes with **Apply Changes**. The defaults are:
 
 | Setting | Default | Contents |
 |---------|---------|----------|

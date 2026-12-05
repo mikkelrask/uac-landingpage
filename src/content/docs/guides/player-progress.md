@@ -3,7 +3,7 @@ title: Player Progress and Playtime
 description: View your operator profile, track playtime, and unlock achievements.
 ---
 
-Click the **Guy, Doom** profile badge in the top navigation bar to open your **Operator Profile**. It shows your current rank, unlocked achievement count, recent unlocks, and achievement categories with progress indicators. The footer shows your total protocol count and total playtime.
+Click your operator profile in the header (the **Guy, Doom** badge, or just its avatar in a narrow window) to open your **Operator Profile**. It shows your current rank, unlocked achievement count, recent unlocks, and achievement categories with progress indicators. The footer shows your total protocol count and total playtime.
 
 ## Achievements and rank
 
@@ -19,6 +19,6 @@ Playtime includes time spent in menus or paused while the engine is running. Ses
 
 ## Where progress is saved
 
-Your profile, statistics and achievements are saved locally in `~/.config/uac/playerData.json`. Per-protocol playtime is stored with the protocol configuration in `~/.config/uac/mods/`. Progress persists across application restarts; counters specifically tied to the current launcher session reset on startup.
+Your profile, statistics and achievements are saved locally in `~/.config/uac/playerData.json`. Per-protocol playtime is stored with its configuration under **Settings → Paths → Mod configurations** (`~/.config/uac/mods/` by default). Progress persists across application restarts; counters specifically tied to the current launcher session reset on startup.
 
 Include these files when backing up your launcher configuration. They are not an online account or a cloud-synced profile.

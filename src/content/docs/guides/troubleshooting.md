@@ -1,86 +1,62 @@
 ---
 title: Troubleshooting
-description: Common Doom and UAC Launch Control issues and how to fix them.
+description: Resolve engine, game-data, linked-library, import and load-order problems.
 ---
 
-This page covers the most common issues when running modded Doom through **UAC Launch Control**.
+## Start with the crash log
 
-## The app highlights common problems automatically
+After an abnormal session exit, check **Crash Log** for the exit code, recent engine output and any suggested cause. Check the mod author's required engine/version and base game before changing unrelated settings.
 
-Before checking this list, look at the **Crash Log** panel when a session ends abnormally. For terminated sessions, the app shows the exit code, recent log output, and a short hint for frequent failure modes.
+If needed, test the smallest useful setup: one base game, the recommended engine and the mod's required files. Keep the failing log when asking for help.
 
-If the app detected a likely cause, the quickest path is usually:
+## No source ports configured
 
-- **Wrong source port / version** → edit the protocol and pick the port the mod requires.
-- **Missing IWAD** → make sure the base game WAD is present and detected in **Settings → WAD Config**.
-- **Bad load order** → reorder the mod files in the protocol; required mods load first automatically.
-- **Mod needs extra files** → check the mod page for dependencies, then mark them as **Required** or **Sidecar** in the catalog.
+Open **Settings → Source Ports**, then use **Scan Path → Add Selected**, **Add Port → Choose executable**, or **Get Port**. Finish with **Apply Changes**. Downloading engine files and saving their entry are separate operations.
 
-If none of those fit, keep reading.
+If a selector is empty, check **Hide from launcher**. If an engine will not start, verify its executable path, permissions and platform dependencies. See [Manage Source Ports](/guides/source-ports/).
 
-## No ports configured
+## The wrong engine launches
 
-**Symptom:** Launch fails immediately.
+Open the protocol's **Adjust** dialog and check its Source Port. If the assigned entry was removed, launch uses your default or another available registration. Register the version required by the mod and select it explicitly.
 
-When no source ports are configured, the app cannot start a session. Open **Settings → Source Ports** and add at least one executable, or use **Download** to fetch one.
+## Missing or broken base game
 
-## Wrong engine for the mod
+Check **Settings → Base games → File Source** and confirm the file still exists. Import a missing IWAD through **Install → WAD Files**, or select the correct **WAD Assets** folder under Settings → Paths and apply to scan it. Then check the protocol's Base WAD.
 
-**Symptom:** The game launches, but the mod does not work, textures are missing, or the port errors on boot.
+A map pack normally belongs in the mod list, with its required base game selected separately. See [Add a Base Game WAD](/guides/base-game-wad/).
 
-Many older mods target **GZDoom**, while newer or experimental mods may require **UZDoom**, **Zandronum**, or another port. Check the mod's release page for the required port and version, then add that exact version in **Settings → Source Ports**.
+## Broken weapons, missing assets or load-order crashes
 
-## Missing or broken IWAD
+Review the protocol's file list in its displayed order and compare it with the mod author's instructions. Selection expands saved dependency lists and deduplicates files, but you can still reorder the result. Dependencies are not universally forced to the top at launch.
 
-**Symptom:** Startup fails with an IWAD-related error, or the base game is not selectable.
+Add missing dependency files and remove incompatible combinations. A Sidecar label describes a companion file; it does not prove a selected combination is valid. Edit catalogue dependency metadata in Mod Files and review the final protocol before testing again.
 
-A protocol needs a valid base game file. Go to **WAD Files** on the Install page and confirm:
+## Linked library offline, file missing or file changed
 
-- The WAD is listed and recognized.
-- The metadata/name is correct.
-- The file path still points to an existing file.
+- **Library offline**: reconnect its drive. If the root folder moved, use **Relink folder** under Mod Files → Linked libraries.
+- **File missing**: restore it or **Rescan**, review its new location and add the appropriate selection.
+- **File changed**: restore the registered version or deliberately add the new version and update your protocol.
 
-If you moved WADs after adding them, re-import or re-link them.
+The app identifies content, not just names, so renaming a different version to match an old filename is not a repair. Rescans are explicit and do not automatically add every new or relocated file. Original files remain untouched when removing linked registrations. See [Linked Libraries](/guides/linked-libraries/#unavailable-files).
 
-## Mod dependency / load order issue
+## A ZIP imports but the mod does not work
 
-**Symptom:** Missing enemies, broken weapons, crashes after map load.
+Check whether the ZIP is a loadable mod or a package containing the actual PK3/WAD. Linked ZIPs remain as-is; they are never unpacked by the library scan. Use the regular importer to extract the files a mod requires. RAR packages need extraction; direct container support depends on the engine.
 
-When multiple mods interact, order matters. In the protocol editor:
+See [compressed imports](/guides/mod-files/#compressed-downloads-unpack-or-keep-as-is).
 
-- **Required mods** are always loaded first.
-- Remaining mods follow the visual order in the file list.
+## Missing files in an imported protocol
 
-Check the mod's documentation for a recommended load order and reproduce it here. If two mods replace the same actors or weapons, one usually wins based on load order.
+Acquire the correct versions through the offered download/source links, or use **Locate file**. A same-named different file does not match the required content hash. Protocol JSON contains references, not the mod binaries or base-game data.
 
-## Registry offline or slow
+For an offline linked file, reconnect or relink the library first. See [Sharing and Importing Protocols](/guides/sharing-protocols/#resolve-missing-files).
 
-**Symptom:** Metadata lookup never completes or returns nothing.
+## Registry lookup is offline or finds nothing
 
-The **UAC Registry** is optional and community-driven. If it is unreachable, the app adds files locally and continues. You can keep Registry Lookups disabled and work fully offline.
+A different file version or wrapper archive may simply have no match. Enter metadata manually and continue using local files. Automatic lookup is optional under Settings → General; save its setting with Apply Changes. For already-linked files, Rescan can retry enrichment later.
 
-## macOS: "App is damaged"
+Explicit Registry browsing and online search are separate network actions. See [UAC Registry](/reference/uac-registry/) for the lookup and contribution controls.
 
-**Symptom:** macOS refuses to open the app.
+## The application will not open
 
-Remove the quarantine flag from Terminal:
-
-```bash
-xattr -dr com.apple.quarantine "/Applications/UAC Launch Control.app"
-```
-
-## Linux AppImage: won't run
-
-**Symptom:** Double-clicking does nothing.
-
-Make the AppImage executable:
-
-```bash
-chmod +x UAC-Launch-Control-*.AppImage
-```
-
-On some distributions, FUSE may also be required for AppImages.
-
-## Still stuck?
-
-If the crash log does not make sense, save the log and reduce your protocol to the smallest failing case: one base WAD plus one mod. That usually isolates whether the issue is the mod, the port, or the map itself.
+For macOS unsigned-app prompts, see [installation on macOS](/installation/#macos). For Linux, make the downloaded AppImage executable and check its system requirements; see [installation on Linux](/installation/#linux). Use the actual downloaded filename when running commands.

@@ -32,6 +32,8 @@ ZIPs need an explicit choice because some are loadable mods and others only pack
 
 A linked ZIP stays a single file. The scanner never extracts it or tries to infer the load order of its contents. Use **Import and add** or the Mod Files importer to unpack a ZIP containing the actual mod files. Your source port must support any archive you choose to load as-is.
 
+![Linked-library preview with ZIPs chosen explicitly and Add selected without copying](/docs-linked-library.png)
+
 ## Metadata and categories
 
 With **Settings → General → Registry Lookup** enabled, adding linked files can fill known names, versions, categories, source URLs and dependency metadata. **Rescan** can also enrich files that are already linked, even when you add no new selections. Manual metadata edits are preserved, including fields you deliberately clear.

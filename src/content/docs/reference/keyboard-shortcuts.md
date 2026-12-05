@@ -1,28 +1,24 @@
 ---
 title: Keyboard Shortcuts
-description: Global keyboard shortcuts for quick navigation in UAC Launch Control.
+description: Navigate UAC Launch Control quickly while its window is focused.
 ---
 
-Press `?` at any time to open the in-app shortcut reference.
-
-> **Note:** all single-letter shortcuts are case-sensitive (lowercase only) and are disabled while typing in a text input or textarea, so you will not trigger them while filling out forms.
+These shortcuts work inside the app, not as system-wide hotkeys. Single-letter navigation is lowercase and is suppressed while you type in an input or textarea.
 
 ## Global navigation
 
 | Shortcut | Action |
 |----------|--------|
-| `/` | Focus the search input |
-| `i` | Go to the Install page |
-| `m` | Go to Install > Mod Files tab |
-| `w` | Go to Install > WAD Files tab |
-| `l` | Go to the Launch page |
+| `/` | Open or focus search |
+| `i` | Go to Install → Configuration |
+| `m` | Go to Install → Mod Files |
+| `w` | Go to Install → WAD Files |
+| `l` | Go to Launch |
 | `Ctrl + .` | Open Settings (`Cmd + .` on macOS) |
-| `?` | Show this shortcut reference |
+| `?` | Open Keyboard & Protocols |
 
-## How it works
+## Search and compact navigation
 
-The shortcuts are registered globally through a `keydown` event listener in `Header.tsx`. Routing uses `wouter` with URL query parameters (`/install?tab=files`) plus a custom `uac:switch-tab` DOM event to handle tab switching when you are already on the Install page.
+On smaller windows, click the magnifying glass to open search. Search remains live as you type and retains its query when the popover closes. Navigation moves into the hamburger menu when space is limited, and the operator profile can appear as an avatar alone.
 
-## In-app reference
-
-Press `?` or click the keyboard icon in the top navigation bar to open the **Keyboard & Protocols** modal at any time.
+Press `?` or choose **Keyboard Shortcuts** from the navigation menu to reopen the in-app reference. The same menu contains **Guided Tour** to replay setup.

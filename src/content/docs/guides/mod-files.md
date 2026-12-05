@@ -44,6 +44,8 @@ Use **Add file from disk** in the picker to open the same import dialogs as Mod 
 
 The protocol rows show the selected files; edit names, versions, categories and dependency metadata in Mod Files. Removing a protocol row does not remove its catalogue entry.
 
+![Multi-select catalogue picker with category counts and selections retained across filters](/docs-catalog-picker.png)
+
 ## Create a protocol from Mod Files
 
 Tick the files in the Mod Files table and choose **Create Protocol**. Your selection prefills Configuration, including known dependencies. Give the protocol a label, review its settings and order, then save it using **Create Protocol** in the form.

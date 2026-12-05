@@ -14,9 +14,9 @@ Scroll down to **Assets** and find the Windows installer, ending with `.exe`.
 
 #### Windows run warning
 
-**Please note** that you will get a warning about **"Windows prevented an application from running"** when running an unsigned `.exe` file on your system.  
+**Please note** that you may get a warning about **"Windows prevented an application from running"** when running an unsigned `.exe` file on your system.  
 
-You will need to click **Run anyway** to be able to install the application.
+If this prompt appears, use **More info → Run anyway** after checking that you downloaded the installer from the project's releases.
 ![Click 'More Info' followed by 'Run anyway'](/windows-defender.png)
 
 ---
@@ -54,7 +54,7 @@ A `zip` version is also available for macOS if you prefer.
 
 On Linux you have different options, depending on your Linux distro and what you want.
 
-The **recommended way** is to use the `AppImage` from the **[Releases](https://github.com/mikkelrask/uaclaunchcontrol/releases)** page. It is a single self-contained file that needs no installation and updates itself from within the app.
+The **recommended way** is to use the `AppImage` from the **[Releases](https://github.com/mikkelrask/uaclaunchcontrol/releases)** page. It runs without an installer and supports in-app updates. Update checks and installation require your interaction; it does not silently replace itself.
 
 1. Scroll down to **Assets** and click the `.AppImage` version.  
 2. Make the downloaded file executable: right-click it, open **Properties → Permissions**, and enable execution, or run:
@@ -122,3 +122,7 @@ and just follow the on-screen instructions.
 You can also download the entire repo and build the application manually.
 
 See the **[Getting Started](/developers/#getting-started)** section of the **[For Developers](/developers/)** guide for instructions.
+
+## First launch
+
+Open the app and follow **Welcome to Mars** to set up an engine, base-game data and optional Registry integration. You can skip or replay it later. Continue with [Getting Started](/getting-started/) to create your first protocol. For package-managed installations, use your package manager to update the application.

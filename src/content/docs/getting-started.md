@@ -1,57 +1,42 @@
 ---
 title: Getting Started
-description: A brief walk-through on getting started with UAC Launch Control.
+description: Use guided setup, create your first protocol, and launch your game.
 ---
 
-## 1. Download, install and launch
+[Install UAC Launch Control](/installation/), then open it. To play, you need a compatible source port, base-game data and any mods you want to use.
 
-Follow the steps in the [Installation guide](/installation/). On first launch, a setup tour walks you through source ports, base WADs, and creating your first protocol. Existing users can skip it.
+## Guided setup
 
-## 2. Configure source ports
+On first launch, **Welcome to Mars** offers a short setup flow:
 
-You can add several engines (GZDoom, UZDoom, Zandronum, Helion, and more) and pick which one to use per protocol.
+1. **Welcome**: initialise setup or skip it.
+2. **Source Ports**: select detected engines, add one manually, or use Get Port.
+3. **Base games**: choose your game folder, select a default WAD, or download FreeDoom.
+4. **UAC Registry**: optionally enable metadata lookup and contributions. It is off by default.
+5. **All set!**: review the summary and finish.
 
-- Click the **cog icon** → **Source Ports** tab.
-- Click **Scan Path** to auto-detect installed source ports, or **+ Add Port** to browse for an executable manually.
-- No port installed? Use **Download** to fetch one inside the app.
-- Give each port a name, set its family, and mark a **default**.
+The tour saves choices as you go. **Skip setup** finishes with the choices already made; it is not an undo button. Reopen it later through the navigation menu's **Guided Tour** action.
 
-See the [Manage Source Ports](/guides/source-ports/) page for full details.
+The tour prepares the essentials; you create your first protocol afterwards. If you skip an engine or base game, add it later using [Manage Source Ports](/guides/source-ports/) and [Add a Base Game WAD](/guides/base-game-wad/). Settings uses **Apply Changes** and **Cancel**, unlike the tour's automatic saving.
 
-You can also set the directories for **WADs**, **Mods**, **Saves**, and **Screenshots** on the **Paths** tab. See [Settings → Paths tab](/reference/settings/#paths).
+## Create your first protocol
 
-## 3. Create your first protocol
+A **protocol** is a saved launch setup: base game, engine, mod files and order.
 
-A **Protocol** is the combination of a base game, a source port, your mod files, and a load order that produces the final launch command.
+1. Open **Install → Configuration** or press `i` while not typing in a field.
+2. Enter a **Label**.
+3. Choose **Add files** to select catalogue entries. For new files, use **Add file from disk → Import and add**.
+4. Review the file order and expand **Advanced** to check your base WAD and source port.
+5. Click **Create Protocol**.
 
-### 3.1 Open the Install page
+See [Creating a Protocol](/guides/creating-protocol/) for artwork, save paths, isolated configs and testing. You can also select files under **Mod Files** and choose **Create Protocol** to prefill the form.
 
-Press `i` from anywhere in the app, or use the sidebar. See [Keyboard shortcuts](/reference/keyboard-shortcuts/).
+Already have a collection? [Link an existing library](/guides/linked-libraries/) without copying its files. Looking for a prepared setup? Browse [UAC Registry](/reference/uac-registry/) or [import a shared protocol](/guides/sharing-protocols/).
 
-Fill out the form:
+## Launch and find your games
 
-- **Name** (required), e.g. `Project Brutality Phase 2`
-- **Base WAD** (required), e.g. `FreeDoom: Phase 2`. Pre-fills from your default WAD if you set one in Settings → WAD Config.
-- **Source Port**, a combobox populated from your configured ports (see [Manage Source Ports](/guides/source-ports/))
-- **Save Directory** and **Launch Parameters**, pre-filled from Settings
-- **Screenshot URL** (optional), displayed as the protocol cover on the Launch page
-- **Description** (optional), shown when hovering the protocol card
+On **Launch**, open a protocol's **Launch** action to start it, or **Adjust** to edit it. Sort by last played, playtime, creation date or name.
 
-### 3.2 Add mod files
+Search filters local protocols and catalogue files and also requests online results. In a narrower window, open search with the magnifying-glass button; results still update as you type. Navigation moves into the menu when space is limited.
 
-- Click **+ Add File** and use the folder icon to select a mod file on your system.
-- Give it a "pretty name"; that is how it appears in your mod file catalog.
-- Add more files the same way, or pick previously added mods from the **Catalog** dropdown.
-- Drag mod files to set their load order.
-- If a mod depends on other files, add those first. They load before the dependent mod automatically. Use the **Load Order** field in the Add to Catalog dialog to declare hard dependencies; those entries are marked **Required** and are always injected at the top of the list. **Sidecar** mods load alongside their parent but never on their own.
-
-Click **Create protocol** when done. A notification confirms the protocol was created and returns you to the Launch view.
-
-## 4. Launch
-
-- On the **Launch** view, hover a protocol to see its description and reveal **Launch** and **Adjust** buttons.
-- Click **Launch** to start.
-- The **search** bar at the top filters your protocols, catalogue mod files, and searches the online **UAC Registry**, all in one place.
-- **Sort** the grid by **Last Played**, **Playtime**, **Creation date**, or **A–Z** with the dropdown in the top right.
-
-Click the **Guy, Doom** badge in the top bar to view your rank, achievements and total playtime. See [Player Progress and Playtime](/guides/player-progress/).
+Click your operator avatar/profile to see [progress and playtime](/guides/player-progress/). For quick navigation, see [Keyboard Shortcuts](/reference/keyboard-shortcuts/).
