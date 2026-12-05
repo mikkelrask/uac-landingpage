@@ -1,67 +1,76 @@
 ---
 title: Settings
-description: Configure UAC Launch Control through the settings panel.
+description: Configure appearance, storage, source ports and base games in UAC Launch Control.
 ---
 
-Open Settings with the cog icon in the top navigation bar, or press `Ctrl + .`. The panel has five tabs: **General**, **Paths**, **Source Ports**, **WAD Config**, and **Advanced**.
+Open Settings with the cog in the header or press `Ctrl + .` (`Cmd + .` on macOS). Its sections are **General**, **Paths**, **Source Ports**, **Base games**, and **Theme lab**.
+
+## Saving changes
+
+Edits across sections stay in a draft until you click **Apply Changes**. You can move between sections before applying. **Cancel** or closing the dialog discards those edits. The theme and UI scale preview while you edit and return to their saved values if you cancel.
+
+Downloads are separate operations: cancelling Settings does not remove downloaded engines or FreeDoom files. After downloading an engine in Settings, apply its new source-port entry before using it.
+
+The [guided tour](/getting-started/) saves as you go instead of using Apply/Cancel.
 
 ## General
 
-### Preferences
+### Appearance
 
-- **App Theme**. Switch between the visual profiles:
-  - **UAC PHOBOS**, the default dark industrial look
-  - **MAYKR**, a bright light theme
-  - **PLUTONIA TERMINAL**, green phosphor with UAC red kept for warnings and destructive actions
-  - **CUSTOM**, your own palette via the Advanced tab
-- **Database Link**. Changes the navigation shortcut in the top bar to your preferred mod source (ModDB, ZDoom Forum, DoomWorld, Itch.io).
-- **Default View**. Sets the starting view mode when you open the games page.
-- **UI Scale**. Adjusts the overall interface scaling (default 100%).
-- **Launch Preview**. Shows the generated launch command on the Install page and in the per-game settings modal.
+- **App Theme**: UAC PHOBOS (dark), MAYKR (light), PLUTONIA TERMINAL (green), or CUSTOM. **Custom Theme Editor** opens Theme lab.
+- **UI Scale**: text and spacing from 80–150%, in 5% steps. This is separate from window zoom.
 
-### Technical
+### Launch behaviour
 
-- **Auto-update**. Checks for application updates on startup (on by default).
-- **Registry Lookup**. When enabled, the app queries the online UAC Registry for mod file metadata when you add files to your catalog. Off by default.
-- **Manual update check**. Check for updates on demand.
-- **Config Path**. Read-only display of where `settings.json` lives on disk.
+- **Default View**: start the Launch page in Grid, List or Detail view.
+- **Launch Preview**: show the generated command on Install and in protocol settings.
+
+### Connections
+
+- **Database Link**: choose the header shortcut to a mod source, such as ModDB, ZDoom or Itch. The shortcut can be hidden when the window is narrow.
+- **Check for updates on Startup**: check for application updates when opening the app. Updates require your interaction to download and apply.
+- **Registry Lookup**: optional automatic metadata lookups and contributions, disabled by default. It also controls enrichment when adding or rescanning linked files. See [UAC Registry](/reference/uac-registry/) for matching, submissions and the distinction from explicit online search.
+
+The update strip lets you check for application updates manually. For installations managed by a package manager, use that package manager to update the app.
 
 ## Paths
 
-The directories the app uses. Each can be typed manually or set with the folder icon.
+Type a directory or choose it with the folder control. The defaults are:
 
-| Use | Default |
-|-----|---------|
-| **Wads** | `~/.config/uac/wads` |
-| **Mods** | `~/.config/uac/mods` |
-| **Saves** | `~/.config/uac/saves` |
-| **Screenshots** | `~/Pictures/UAC Launch Control/screenshots` |
+| Setting | Default | Contents |
+|---------|---------|----------|
+| **WAD Assets** | `~/.config/uac/wads` | Base-game WADs |
+| **Mod configurations** | `~/.config/uac/mods` | Protocol definitions, with managed mod copies in its `files/` subfolder |
+| **Save files** | `~/.config/uac/saves` | Default location for protocol saves |
+| **Screenshots** | `~/Pictures/UAC Launch Control/screenshots` | Captured screenshots |
 
-> **Note on `~`:** the tilde expands to your home directory. Windows: `C:\Users\YOUR-NAME`. macOS: `/Users/YOUR-NAME`. Linux: `/home/YOUR-USER`.
+`~` means your home directory: for example `C:\Users\YOUR-NAME`, `/Users/YOUR-NAME`, or `/home/YOUR-NAME`.
+
+Changing **WAD Assets** scans the new folder when you apply. Finish and save base-game edits before changing this path; the rescan replaces the draft WAD list.
+
+Changing **Mod configurations** is not how you register an existing mod collection without copying it. Use **linked libraries** for that.
+
+**Application Ini** shows the application's configuration location. It is read-only here.
 
 ## Source Ports
 
-Manage the engine executables (GZDoom, UZDoom, Helion, Zandronum, and others). You can scan for installed ports, add one manually, or download a port directly inside the app. See [Manage Source Ports](/guides/source-ports/) and [Downloading Source Ports](/guides/downloading-source-ports/).
+Select an engine in the inventory to edit its name, executable path, version and family. **Make default** selects the default for new protocols and launch fallback; selecting a row just chooses what you are editing. **Hide from launcher** removes a port from selectors. **Remove entry** removes its registration, leaving the executable on disk.
 
-## WAD Config
+Use **Scan Path**, **Add Port** or **Get Port** to add engines, then **Apply Changes**. See [Manage Source Ports](/guides/source-ports/) and [Downloading Source Ports](/guides/downloading-source-ports/).
 
-The tab starts with a **FreeDoom** section. FreeDoom is a free replacement for the classic Doom game data, so you can get started without buying anything. Click **FreeDoom (Phase 1 + 2)** to download both IWADs, or **FreeDM** for the deathmatch version. The app fetches the files, verifies their checksums, and registers them automatically. An **Installed** badge appears once they are present.
+## Base games
 
-Below that, each base game WAD you have imported gets a row:
+Select a base game in the inventory to edit its **Display name**, **Launch Arguments**, **Additional Parameters**, or **Hide from Interface** setting. **Change icon** selects an image; **File Source** shows the WAD path. **Make default** sets the base game prefilled for new protocols. Selecting a row does not change the default.
 
-- **Icon**. Click the icon preview to set a custom image.
-- **Launch Arguments**. Flags such as `-iwad` passed to the source port.
-- **Additional Parameters**. Extra engine parameters, e.g. `-nomonsters -warp 01`.
-- **Hide from Interface**. Excludes the WAD from the sidebar and base game selectors. Useful for auxiliary files like `voices.wad`.
-- **File Source**. The actual file path on disk (read-only).
+The FreeDoom controls download **FreeDoom (Phase 1 + 2)** or the deathmatch-only **FreeDM**, verify the files, and install them in WAD Assets. Downloads start immediately. See [Add a Base Game WAD](/guides/base-game-wad/) for importing your own game data.
 
-The **radio dot** on the left of a WAD marks it as the **default WAD**. New protocols pre-fill their Base WAD from this selection.
+Choose a source port per protocol or set its default under Source Ports; there is no per-WAD Engine Runtime field here.
 
-## Advanced
+## Theme lab
 
-### Custom Theme Editor
+The Custom Theme Editor accepts HSL CSS variable overrides. You can edit them regardless of the currently displayed theme; select **CUSTOM** under General to see your custom palette.
 
-Active when **App Theme** is set to **CUSTOM**. Paste HSL variable overrides in CSS format to define your own colour palette. See the [Theming guide](/reference/theming/) for the full variable reference.
+- **Wrap in .custom { }** surrounds bare declarations with a selector. Bare declarations are also supported.
+- **Reset to defaults** supplies the dark theme values as a starting point.
 
-- **Wrap in .custom { }** surrounds your CSS with the required `.custom {}` wrapper.
-- **Reset to defaults** fills the editor with the default dark theme values as a starting point.
+Use **Apply Changes** to save. See [Theming](/reference/theming/) for variables and examples.

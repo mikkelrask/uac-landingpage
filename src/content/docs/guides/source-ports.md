@@ -1,67 +1,64 @@
 ---
 title: Manage Source Ports
-description: Configure source port executables in UAC Launch Control, or download new ones.
+description: Add, edit and choose the engines used by your protocols.
 ---
 
-You can keep multiple source ports around (different engines, or different versions of the same engine) and pick which one a protocol uses.
+A source port is the engine that runs your game data and mods. You can register different engines, or several versions of the same engine, and choose one per protocol.
 
-## Accessing source ports
-
-Click the cog icon and open the **Source Ports** tab. It sits next to **Paths** in the settings panel.
+Open **Settings → Source Ports**. The inventory on the left selects the entry you are editing; the detail panel contains its settings. Changes are staged until **Apply Changes**. **Cancel** discards entry edits.
 
 ## Scanning for source ports
 
-Click **Scan Path** and the app checks known install locations on your system for gzdoom, uzdoom, zdoom, zandronum, and helion. Found ports are added automatically with their family set. Review the results and save.
+1. Click **Scan Path**.
+2. Select the detected engines you want.
+3. Click **Add Selected**.
+4. Review their entries and click **Apply Changes**.
+
+The scan checks PATH and known system directories for engines including GZDoom, UZDoom, ZDoom, LZDoom, Zandronum and Helion. It is not a recursive search of your entire disk. Add a portable engine manually if the scan misses its folder.
 
 ## Adding a source port manually
 
-1. Click **+ Add Port**.
-2. Pick the executable in the file picker (binary, AppImage, or .exe).
-3. Fill in the inline form:
+1. Click **Add Port** to create a blank entry.
+2. Enter a **Name** and use **Choose executable** to select its executable, AppImage or macOS app bundle. You can also type the **Executable Path**.
+3. Add an optional **Version** and choose the **Family**. Family helps match engines when importing protocols.
+4. Click **Apply Changes**.
 
-   | Field | Description |
-   |-------|-------------|
-   | **Name** | Human-readable label, auto-filled from the filename. |
-   | **Version** | Optional version string (e.g. `4.12.2`). |
-   | **Executable Path** | Full path to the binary, typed or browsed with the folder icon. |
-   | **Family** | Engine variant, used for modpack import matching. |
-
-4. Click **Save**.
+Make sure the executable works on your operating system and CPU architecture. On Linux, a downloaded binary or AppImage may need execute permission.
 
 ## Downloading a source port inside the app
 
-If you do not have a port yet, click **Download**. The app fetches the latest releases of **UZDoom**, **GZDoom**, and **Helion** from GitHub, filtered to your platform. Pick a release and the app downloads, extracts, and registers the port for you. That is the fastest way to get a working setup. More detail in [Downloading Source Ports](/guides/downloading-source-ports/).
+Click **Get Port** to open the downloader. Choose a compatible release and download it, then **Apply Changes** to save its source-port entry. Downloaded files are installed immediately and are not deleted if you cancel Settings.
+
+See [Downloading Source Ports](/guides/downloading-source-ports/) for supported engines, versions and manual alternatives.
 
 ## Setting a default
 
-The **radio dot** on the left marks the default port. The default is used when a protocol has no port assigned, or when an imported modpack cannot be matched to any port.
+Select an entry and choose **Make default**. A **Default** badge identifies the selected default. It is used for new protocols and when a protocol has no usable assigned port.
 
 ## Hiding ports
 
-The **eye icon** toggles visibility in protocol selectors. Hidden ports stay in your config but do not appear in the combobox.
+Use **Hide from launcher** in the selected entry's detail panel. Hidden engines remain registered but are excluded from normal source-port selectors. An explicitly assigned or default engine can still be used by launch fallback.
 
 ## Editing and deleting
 
-- **Pencil icon** opens the inline form pre-filled with the current values.
-- **Trash icon** removes the port. If you delete the default, the first remaining visible port becomes the new default. Protocols that referenced the deleted port fall back to the default.
+Select an entry to change its details, then **Apply Changes**. **Remove entry** removes its registration when applied; it does not delete the executable or its folder.
+
+If you remove the default, the first remaining entry becomes the default. Review that choice before applying. Protocols referring to a removed entry use the fallback below.
 
 ## Using ports in protocols
 
-On the Install page, the **Source Port** field is a filterable combobox showing only non-hidden ports (name, family badge, version). No free-text entry; you pick from the list.
+On **Install → Configuration**, expand **Advanced** and choose **Source Port**. The selector lists non-hidden engines with their name, family and version. You can also change the engine when adjusting an existing protocol.
 
-## Fallback chain
+At launch, the app tries:
 
-When launching, the executable resolves in this order:
-
-1. The port referenced by the protocol
-2. The default port
-3. The first non-hidden port in the list
-4. An error prompt if no ports are configured
+1. The engine assigned to the protocol.
+2. The configured default engine.
+3. The first non-hidden registered engine.
+4. An error if no usable registration can be found.
 
 ## Troubleshooting
 
-| Problem | Likely cause | Solution |
-|---------|-------------|----------|
-| "No source ports configured" on launch | No ports in the list | Add at least one in Settings → Source Ports, or use **Download** |
-| Game launches with the wrong engine | Protocol has a different port selected | Edit the protocol and check the Source Port selector |
-| Combobox is empty | All ports hidden or none configured | Check the eye icons in Settings → Source Ports |
+- **No engines listed:** add one using Scan Path, Add Port or Get Port, then Apply Changes.
+- **An installed engine is missing from the selector:** check Hide from launcher and whether its entry was applied.
+- **The wrong engine launches:** check the protocol's assigned Source Port and your default.
+- **An engine fails to start:** check its executable path, permissions and platform requirements. Registration does not install every system library an engine might need.

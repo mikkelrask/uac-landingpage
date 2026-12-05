@@ -1,90 +1,63 @@
 ---
 title: Add a Base Game WAD
-description: Import and manage base game IWAD files for use with source ports.
+description: Import, identify and configure base-game IWADs for your protocols.
 ---
 
-Before you can launch any **Protocol**, you need at least one **base game WAD** available to the system. The base game WAD is the foundation, the "planet" your mission takes place on. Without it, your source port has nothing to run.
-
-## What is a base game WAD?
-
-A **base game WAD** (or IWAD) is the original game data file, such as `doom.wad`, `doom2.wad`, `heretic.wad`, or `freedoom1.wad`. These are not mods; they are the core game assets that every mod builds upon.
-
-The system stores and manages these in your configured **WAD Files Directory**.
+A base-game WAD, or **IWAD**, supplies the game's core assets. Examples include `doom.wad`, `doom2.wad`, `heretic.wad` and `freedoom2.wad`. A map pack or other mod normally needs a compatible base game; it does not replace that requirement just because its extension is `.wad`.
 
 ## Getting a base game WAD
 
-You need actual game data to launch anything, and you have two routes:
+If you own the game, find its WAD in the installation files. See [Acquiring DOOM](/guides/acquiring-doom/) for where to look.
 
-- **Own DOOM or DOOM II?** (Steam, GOG, or the original CDs) Your WAD files are in the game's install folder. Skip to [Adding a WAD](#adding-a-wad).
-- **Don't own it? Grab FreeDoom.** FreeDoom is a free, legally redistributable replacement for the classic DOOM game data, no purchase required. UAC Launch Control can download it for you:
-  1. Go to the **WAD Files** tab (during onboarding or on the Install page), or **Settings → Wad Config**.
-  2. In the **FreeDoom** section, click **FreeDoom (Phase 1 + 2)**. The app downloads both IWADs (`freedoom1.wad`, `freedoom2.wad`), verifies their checksums, and registers them automatically.
-  3. A **FreeDM** option is also available if you fancy the deathmatch-only IWAD.
+To start with free game data, use **Settings → Base games** or the tour's **Base games** step:
 
-Downloaded IWADs are stored in `~/.config/uac/freedoom/` and appear in the WAD list like any other base game.
+1. Choose **FreeDoom (Phase 1 + 2)** for the two single-player IWADs, or **FreeDM** for deathmatch data.
+2. Wait for the download and checksum verification.
+3. Choose a default base game. In Settings, save entry changes with **Apply Changes**; the tour saves automatically.
+
+Downloaded WADs are installed in your configured **WAD Assets** directory, not the temporary download workspace. Downloaded files remain even if you cancel Settings.
 
 ## Adding a WAD
 
-Navigate to the **Install** page and switch to the **WAD Files** tab.
+1. Open **Install → WAD Files**, or press `w` while not typing in a field.
+2. Drop a `.wad` onto the drop zone or click it to browse.
+3. Review **Source File**, **Stored As**, and **MD5**.
+4. Click **Confirm Import**.
 
-### Drag and drop
-
-- Drag a `.wad` file from your file manager directly onto the dashed drop zone. The system will immediately begin scanning.
-
-### Browse and select
-
-- Click the drop zone to open a native file picker. Navigate to your WAD file and select it.
-
-### Review and confirm
-
-Once a WAD file is selected, the system will display:
-
-- **Source File**: the original filename of the selected WAD
-- **Stored As**: the filename it will be saved as (an MD5 hash-based name to prevent collisions, e.g. `doom2-<hash>.wad`)
-- **MD5**: the computed MD5 checksum for integrity verification
-
-Review the details and click **Confirm Import** to finalize. The file will be copied to your WAD directory and registered in the system.
+The app copies the WAD into WAD Assets and registers it. Base-WAD imports use a name such as `doom2-<hash>.wad` and reuse identical content already present. This differs from mod imports, which keep the original filename unless there is a collision.
 
 ## Post-Import: Configuration
 
-Once a WAD has been imported, you can configure it in **Settings** → **WAD Config**:
+Open **Settings → Base games**, select the imported game, and edit its detail panel:
 
-- **Name**: The display name for the WAD (e.g. "Doom II: Hell on Earth" instead of `doom2.wad`)
-- **Icon**: A custom icon displayed in the sidebar and dropdowns
-- **Engine Runtime**: Override the source port executable for this specific WAD (e.g. if `heretic.wad` needs a different engine)
-- **Launch Arguments**: Additional command-line arguments specific to this WAD
-- **Additional Parameters**: Extra engine parameters (e.g. `-nomonsters -warp 01`)
-- **Hide from Interface**: Excludes the WAD from base game dropdowns and the sidebar. Useful for support files like `voices.wad` that `strife.wad` requires but shouldn't appear as a selectable base game.
+- **Display name**: the name used in the launcher.
+- **Change icon**: select an image for this game.
+- **Launch Arguments**: the argument used to pass the base game to the engine, normally `-iwad`.
+- **Additional Parameters**: optional extra arguments for this base game.
+- **Hide from Interface**: omit an entry from normal game selectors, useful for auxiliary files.
+- **File Source**: the WAD's path, shown read-only.
+
+Choose **Make default** to prefill the base game for new protocols, then **Apply Changes**. Selecting a row only chooses the entry to edit.
+
+Choose the engine on the protocol itself or set a default in **Settings → Source Ports**. There is no per-WAD Engine Runtime override in this editor.
 
 ### Auto-detected WADs
 
-The system recognizes the following WADs by default and supplies a pre-configured name and icon:
+Known game files are identified by their content, so renaming a recognised WAD does not necessarily lose its identity. Filename matching also supplies defaults for familiar names, including:
 
-| File | Recognized As |
-|------|---------------|
-| `doom.wad` / `doomu.wad` | The Ultimate Doom |
-| `doom2.wad` / `doomii.wad` | Doom II: Hell on Earth |
-| `tnt.wad` | TNT: Evilution |
-| `plutonia.wad` | The Plutonia Experiment |
-| `freedoom1.wad` | FreeDoom: Phase 1 |
-| `freedoom2.wad` | FreeDoom: Phase 2 |
-| `heretic.wad` | Heretic |
-| `hexen.wad` | Hexen |
-| `hexdd.wad` | Hexen: Deathkings of the Dark Citadel |
-| `strife.wad` | Strife |
+- Doom and Doom II
+- TNT and Plutonia
+- FreeDoom Phase 1, Phase 2 and FreeDM
+- Heretic, Hexen and Strife
 
-Any unrecognized WAD will use a fallback icon and its filename as the display name, which you can customize in **WAD Config**.
+An unknown file gets a fallback name and icon that you can edit under Base games. Recognition is not a guarantee that a mod is compatible with that game.
 
 ## WAD Directory Watcher
 
-The system automatically watches your configured **WAD Files Directory** for changes. When new WADs are added (or removed) outside the application, e.g. copied in via file manager, the system picks up the changes in near real-time and updates the version registry accordingly.
+The app watches **WAD Assets** for WAD files added or removed outside the app. Changing that directory in Settings triggers a scan when you apply; save base-game edits before changing it.
+
+This watcher is specific to base-game WADs. Linked mod libraries use explicit rescans instead.
 
 ## Storage
 
-All base game WAD data is stored in your configured **WAD Files Directory** (`~/.config/uac/wads/` by default). The configuration metadata lives in:
-
-```
-~/.config/uac/doomVersions.json
-```
-
-This file can be edited manually, though you should let the system handle it unless you know what you're doing. Tampering with the registry may result in **protocol instability** and unscheduled **UAC review meetings**.
+The default WAD Assets directory is `~/.config/uac/wads/`. Its metadata is recorded in `~/.config/uac/doomVersions.json`. Use the in-app controls to manage these entries.

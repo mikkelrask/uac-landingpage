@@ -16,15 +16,15 @@ UAC Launch Control ships with four visual profiles: **UAC PHOBOS** (dark, defaul
 | **UAC PHOBOS** | Default Phobos facility industrial. Neutral greys with UAC red accent. |
 | **MAYKR** | A bright argent energy. Same structure, inverted for bright environments. |
 | **PLUTONIA TERMINAL** | Green-phosphor matrix aesthetic. Early-90s UAC terminal feel. UAC red retained for warnings and destructive actions. |
-| **CUSTOM** | User-defined palette via the Advanced tab editor. |
+| **CUSTOM** | User-defined palette via the Theme lab editor. |
 
-The interface updates immediately as you pick. Click **Apply** to save the theme permanently, or close without applying to revert to the previous one.
+The interface updates immediately as you pick. Click **Apply Changes** to save the theme permanently, or close without applying to revert to the previous one.
 
 ---
 
 ### Custom theme 
 
-The **Advanced** tab holds the Custom Theme Editor, active only when **CUSTOM** is selected in the General tab. Here you can paste HSL variable overrides for any of the theme's CSS custom properties.
+Open **Theme lab** in Settings, or click **Custom Theme Editor** under General. You can edit CSS independently of your current theme; select **CUSTOM** under General to preview it. Paste HSL variable overrides as bare declarations or inside a `.custom { ... }` selector, then use **Apply Changes** to save.
 
 #### Format
 
@@ -41,7 +41,7 @@ The values use the **HSL color model**:
 - **lightness**: 0–100% (brightness; `0%` = black, `100%` = white)
 
 
-#### All available variables
+#### Common variables
 
 **Background layers:**
 
