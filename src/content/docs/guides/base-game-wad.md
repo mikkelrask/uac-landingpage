@@ -56,7 +56,7 @@ An unknown file gets a fallback name and icon that you can edit under Base games
 
 The app watches **WAD Assets** for WAD files added or removed outside the app. Changing that directory in Settings triggers a scan when you apply; save base-game edits before changing it.
 
-This watcher is specific to base-game WADs. Linked mod libraries use explicit rescans instead.
+This watcher is specific to base-game WADs. [Linked mod libraries](/guides/linked-libraries/) use explicit rescans instead.
 
 ## Storage
 

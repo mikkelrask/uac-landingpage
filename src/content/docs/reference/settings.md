@@ -48,7 +48,7 @@ Type a directory or choose it with the folder control. The defaults are:
 
 Changing **WAD Assets** scans the new folder when you apply. Finish and save base-game edits before changing this path; the rescan replaces the draft WAD list.
 
-Changing **Mod configurations** is not how you register an existing mod collection without copying it. Use **linked libraries** for that.
+Changing **Mod configurations** is not how you register an existing mod collection without copying it. Use [linked libraries](/guides/linked-libraries/) for that.
 
 **Application Ini** shows the application's configuration location. It is read-only here.
 

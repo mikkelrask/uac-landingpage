@@ -1,89 +1,78 @@
 ---
 title: Add Mod Files to Your Catalog
-description: Register mod files in the system catalog for use in game instances.
+description: Import mod files, choose files in bulk, and build protocols from your catalogue.
 ---
 
-Before you can assemble a **Protocol**, you need some **mod files** registered in the system catalog. The catalog is where your mod files live before they are assigned to a protocol.
+The **catalogue** indexes the mod files UAC Launch Control knows about. A file can be a managed copy imported by the app or a reference to a file in a [linked library](/guides/linked-libraries/). You can reuse either kind in multiple protocols.
 
-## Adding a Mod File
+Open **Install → Mod Files**, or press `m` while not typing in a field. Search by name and use the type/category filters to find files in a large collection.
 
-Navigate to the **Install** page and switch to the **Mod Files** tab. This is your **Mod File Catalog**, a searchable database of all mod files the system knows about.
+## Import new mod files
 
-### Via the "Add to Catalog" dialog
+Drop a file onto the import area or use its browse control. Regular mod files open a metadata dialog; compressed downloads open the archive importer.
 
-1. Click the **Add File** button at the top of the catalog table.
-2. In the dialog that opens:
-   - Click the folder icon (`📂`) to browse your file system and select a mod file (`.pk3`, `.wad`, `.zip`, `.deh`, etc.)
-   - Give it a **Pretty Name**. This is how the mod is referred to throughout the system. If your file is called `Project_Brutality_2.0b.pk3`, you might name it `Project Brutality Phase 2`.
-   - Optionally add a **Version** (e.g. `2.0b`)
-   - Optionally add a **URL** linking to the mod's ModDB page, forum thread, or source
-   - Optionally pick a **Category** (e.g. `weapon_mod`, `map_pack`) to help organise your catalog.
-   - **Load Order** lets you specify other mod files this one depends on. The system will automatically load dependencies before this mod when launching. You can reorder dependencies by dragging them, or remove them with the trash icon.
-   - If importing a `.zip` file that contains multiple supported files, the system will detect them and let you set their relative load order right from the import popup.
-   - Toggle **Sidecar mod** if this file doesn't work on its own and is only meant to be loaded alongside another mod.
-   - **Settings File**. If the mod comes with a suggested `settings.cfg`, you can link it here. A copy is created for each protocol using this mod, so tweaks in one session do not bleed into others.
-3. Click **Add to Catalog**. The system will copy the file to your mods directory with an MD5 hash-based filename to prevent collisions, and register it in the catalog.
+For a regular file, review its name and optionally add a version, source URL, category, dependencies/load order, sidecar flag or settings template. Categories such as Gameplay, Weapon and Mapset help you find files again.
 
-If the file has the same MD5 hash as an entry already in your catalog, the app reuses that entry and its stored file. Renaming a copy does not create a second catalog entry or another stored copy.
+If **Registry Lookup** is enabled, recognised files can have their metadata filled automatically. You can edit those values before importing. A missing match does not prevent adding the file. See [UAC Registry](/reference/uac-registry/) for discovery, metadata and contribution controls.
 
-The file is now available in the catalog and can be assigned to any **Protocol** via the **Mod File Selector** dropdown on the Install page.
+Confirm the import to register the file. Imported catalogue entries remain available even if you leave a protocol form without saving it.
 
-### Via the Install form directly
+### Compressed downloads: unpack or keep as-is?
 
-On the **Configuration** tab of the Install page, you can also add files on-the-fly:
+A ZIP can be either a loadable mod or a package containing the actual mod files. Use the mod author's instructions to decide:
 
-1. Click the **+ Add File** button below the file list.
-2. Browse to your mod file or select one from the **Catalog** dropdown (which lists everything already in your catalog).
-3. The file will be added to the current protocol. If it's a new file (not yet in the catalog), it will be registered automatically when you create the protocol.
+- **Extract and import files:** choose the supported files inside the archive, review their metadata and relative order, then import them.
+- **Import as is:** keep a ZIP or 7z archive as a single mod file when your source port supports loading it directly.
+- **RAR:** extract the supported contents; it cannot be imported as a directly loadable archive.
 
-### Editing or Removing Catalog Entries
+Container support varies by engine. A ZIP containing another PK3 plus a readme usually needs unpacking; the ZIP itself is not necessarily the file the engine should load.
 
-Back in the **Mod Files** tab:
+[Linked libraries handle ZIPs explicitly](/guides/linked-libraries/#zip-files); they never unpack archives while scanning.
 
-- Click the **pencil icon** (`✏️`) on any row to edit the entry's name, version, URL, category, or load order.
-- Click the **trash icon** (`🗑️`) to remove a file from the catalog entirely. A confirmation dialog lets you choose whether to also **delete the file from disk**. The result message confirms whether the file was deleted, was already missing, or could not be deleted. If disk deletion fails, the catalog entry is still removed; remove the remaining file manually if needed.
+## Add catalogue files to a protocol
 
-### UAC Registry Lookup
+On **Install → Configuration**, click **Add files**:
 
-If you have **Registry Lookups** enabled in **Settings** → **General**, the system will attempt to match your mod file against the online **UAC Registry** when adding it to the catalog. Matched files will auto-populate metadata like name and version. Registry lookups require an active connection to the UAC data centers.
+1. Search for files or choose a category. Category counts describe your whole catalogue, independent of the search.
+2. Tick the files you want, or use **Select visible**. Selections remain when changing the search or category within the open picker.
+3. Click **Add selected**. Files already in the protocol are not duplicated.
+4. Drag the handles in the protocol list to review the final load order.
 
-See the **[UAC Registry Lookup](/reference/uac-registry/)** page for full details.
+Files are added in selection order, including configured dependency lists in their saved relative order. Shared files are included once. Missing dependencies produce a warning; review the final list before launching.
 
-## Where to find mod files
+Use **Add file from disk** in the picker to open the same import dialogs as Mod Files. Their **Import and add** action imports into the catalogue and adds the result to your current protocol.
 
-Looking for mods to play? Here are the best places to find Doom mods of all kinds:
+The protocol rows show the selected files; edit names, versions, categories and dependency metadata in Mod Files. Removing a protocol row does not remove its catalogue entry.
 
-| Site | Best for |
-|------|----------|
-| **[ModDB](https://www.moddb.com/games/doom-ii/mods)** | The largest collection of Doom mods anywhere. Most major mods (Project Brutality, Hideous Destructor, Ashes 2063, etc.) have their main release here. |
-| **[Doomworld / idgames](https://www.doomworld.com/idgames/)** | The original Doom mod archive, 20,000+ files going back decades. Great for classic maps, weapon mods, and obscure gems. Can be browsed through the [Doomworld frontend](https://www.doomworld.com/idgames/) or directly via the [/idgames FTP](https://www.doomworld.com/idgames/). |
-| [Itch.io](https://itch.io/tag/doom) | Indie games and mods. A growing number of Doom mods are released here, often with "pay what you want" pricing, which is a good way to support the developers. |
-| **[Realm667](https://www.realm667.com/)** | A curated repository of weapon, monster, and texture packs. Especially good if you're making your own mods and need resources. |
-| **[GitHub](https://github.com/topics/doom-mod)** | Many modern mods are developed on GitHub. Search topics like `doom-mod`, `gzdoom`, `doom-wad` to find projects. |
+## Create a protocol from Mod Files
 
-### File formats to look for
+Tick the files in the Mod Files table and choose **Create Protocol**. Your selection prefills Configuration, including known dependencies. Give the protocol a label, review its settings and order, then save it using **Create Protocol** in the form.
 
-Most mod files come in one of these formats, all of which UAC Launch Control supports:
+The table action prepares the form; it does not immediately create or launch a protocol. See [Creating a Protocol](/guides/creating-protocol/) for the full workflow.
 
-| Format | Description |
-|--------|-------------|
-| `.wad` | Classic Doom format, can be an IWAD (full game) or a PWAD (mod patch). |
-| `.pk3` / `.pk7` | Zipped archive formats used by ZDoom-family ports. These are the most common format for modern mods. |
-| `.zip` | Supported natively by GZDoom/UZDoom, the app can also unpack it and let you import individual files. |
-| `.deh` / `.bex` | DeHackEd patches that modify game behavior (weapon stats, monster properties). |
+## Editing and removing catalogue entries
 
-### Tips
+Use a row's edit action to change its metadata, source URL, dependency order or settings template. A settings template can seed a private configuration for new protocols containing the file; it does not update every existing protocol when edited.
 
-- **Read the mod page**: This can make your experience way better as many mods specify which source port and version they require. Install that specific version (see the [Downloading Source Ports](/guides/downloading-source-ports/) guide).
-- **Load order matters**: when using multiple mods, the order they're loaded can affect compatibility. Check the mod description for recommended load orders and set them up in the **Load Order** field when adding files.
-- **Registry metadata**: if you have [UAC Registry Lookup](/reference/uac-registry/) enabled, the app will try to auto-fill names and versions when you add a file. The registry grows as the community contributes metadata.
+Mark a **Sidecar** when a file is intended to accompany another mod. This helps describe the collection; still follow the mod author's compatibility instructions and review which files you select.
 
-## Storage
+The delete action removes the catalogue entry:
 
-Mod files registered in the catalog are stored in your configured **Mods Directory** (`~/.config/uac/mods/` by default). The catalog index itself lives at:
+- For a **managed copy**, the confirmation can also delete the stored file. Check the result message: a failed disk deletion can leave the file behind after the entry is removed.
+- For a **linked file**, the source file stays in its library. There is no option to delete the original through this action.
 
-```
-~/.config/uac/modFileCatalogue.json
-```
+Existing protocols may need their missing files resolved if you remove entries or stored files they rely on.
 
-This file can be edited manually if needed, though using the in-app tools is recommended to avoid corrupting the registry.
+## Storage and filenames
+
+Managed imports go into `files/` beneath **Settings → Paths → Mod configurations** (`~/.config/uac/mods/files/` by default). Protocol definitions are stored directly under Mod configurations. The catalogue index is `~/.config/uac/modFileCatalogue.json`.
+
+The original mod filename is kept unless a different file already occupies it. In that case, the app appends a content hash to keep versions separate. Identical content reuses the existing entry/copy, even if the source was renamed. Files imported under older hash-based names are left as they are.
+
+Linked files stay in their external folders. To register an existing collection without copying or renaming its files, use [Linked Libraries](/guides/linked-libraries/).
+
+## Finding more mods
+
+Browse the app's **Registry** view or the [UAC Registry website](https://registry.uac-soft.online). You can also find mods on [ModDB](https://www.moddb.com/games/doom-ii/mods), [Doomworld /idgames](https://www.doomworld.com/idgames/), [Itch.io](https://itch.io/tag/doom), [Realm667](https://www.realm667.com/) and authors' GitHub projects.
+
+Check the required base game, source port/version and load order before downloading. Supported catalogue files include WAD, PK3, PK7, IPK3, DEH and BEX; compressed downloads use the archive workflow above.

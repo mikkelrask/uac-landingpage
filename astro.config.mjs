@@ -43,7 +43,9 @@ export default defineConfig({
 					items: [
 						{ label: "Manage Source Ports", slug: "guides/source-ports" },
 						{ label: "Downloading Source Ports", slug: "guides/downloading-source-ports" },
+						{ label: "Creating a Protocol", slug: "guides/creating-protocol" },
 						{ label: "Add Mod Files", slug: "guides/mod-files" },
+						{ label: "Linked Libraries", slug: "guides/linked-libraries" },
 						{ label: "Add Base Game WAD", slug: "guides/base-game-wad" },
 						{ label: "Player Progress", slug: "guides/player-progress" },
 						{ label: "Troubleshooting", slug: "guides/troubleshooting" },
