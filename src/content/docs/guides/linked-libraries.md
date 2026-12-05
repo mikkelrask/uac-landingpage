@@ -60,6 +60,6 @@ Deleting a linked catalogue entry removes its registration and leaves the origin
 
 ## Storage and sharing
 
-Library roots are separate from **Settings → Paths → Mod configurations**. Changing the latter moves the configured storage location used for protocol definitions and managed imports; it does not link a collection.
+Library roots are separate from **Settings → Paths → Mod configurations**. That setting chooses the directory used for protocol definitions and managed imports; it does not register or relocate an existing collection.
 
-A protocol can reference linked files just like managed files. Exports carry the content hashes and available URLs, not your library root or the mod binaries. Recipients need matching files in their own collection or a way to acquire them. Linking does not require making a second copy just to export a protocol.
+A protocol can reference linked files just like managed files. Exports carry the content hashes and available URLs, not your library root or the mod binaries. Recipients need matching files in their own collection or a way to acquire them. Linking does not require making a second copy just to export a protocol. See [Sharing and Importing Protocols](/guides/sharing-protocols/).

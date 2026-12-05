@@ -1,64 +1,61 @@
 ---
-title: UAC Registry Lookup
-description: Community-sourced database of mod file metadata for UAC Launch Control.
+title: UAC Registry
+description: Discover mods and protocols, recognise local files, and control community metadata lookups.
 ---
 
-From version **E1M0.3.0**, **UAC Launch Control** includes a distributed lookup system called the **UAC Registry**, a community-sourced database of mod file metadata hosted at `https://db.uac-soft.online`.
+The **UAC Registry** is a community catalogue of mods and ready-to-review protocols. Browse it through **Registry** in the app's navigation or at [registry.uac-soft.online](https://registry.uac-soft.online).
 
-When enabled, the Registry acts as a two-way relay:
+It also helps identify mod files you already own: optional metadata lookup can fill names, versions, categories, source URLs and dependency information when their exact content is recognised.
 
-- **Incoming**: When you add a mod file to your catalog, the system queries the Registry by MD5 hash. If a match is found, metadata (name, version, source URL, load order dependencies) is auto-populated, saving you time and keeping entries consistent.
-- **Outgoing**: If a mod file has a **URL** provided (e.g. a ModDB, GitHub, or forum link) and the hash is not yet in the Registry (or the URL/version is new), the file's metadata is **anonymously submitted** to a **pending queue** for review. Submission data is **vetted before** being merged into the active Registry, so spam URLs and malicious entries are filtered out.
+## Discover and install
 
-## Data transmitted
+Browse the Registry for a mod or protocol that interests you. Check its required base game, source port and file versions before installing.
 
-There is **no personally identifiable information** transmitted. Only the following data is sent:
+When a protocol offers installation into UAC Launch Control, use it from the in-app Registry view. The app opens a prefilled **Install → Configuration** form for review. It does not immediately save or launch a protocol.
 
-| Data | Example | Condition |
-|------|---------|-----------|
-| MD5 Hash | `a1b2c3d4e5f6...` | Always |
-| Suggested name | `Project Brutality Phase 2` | Always |
-| URL | `https://www.moddb.com/mods/...` | Always (required for submission) |
-| Version | `2.0b` | If provided |
-| Sidecar flag | `0` or `1` | If set |
-| Load order | `[{"name":"..."},...]` | If dependencies are configured |
+1. Review the label, base game, engine and mod order.
+2. Resolve any missing files using available downloads or **Locate file**.
+3. Choose **Create Protocol**, then launch it from your library.
 
-A submission is triggered when:
-- The file's hash is **not found** in the Registry, **or** the URL or version you've entered is new compared to what's already registered
-- **AND** you have provided a URL for the mod file
+You still need the appropriate base game and engine registered locally. A source URL can lead to an author's page rather than an automatic file download. See [Sharing and Importing Protocols](/guides/sharing-protocols/) for file matching and export contents.
 
-## Enabling Registry Lookups
+The Launch search also finds online Registry results alongside local protocols and catalogue files. This explicit search is separate from the automatic lookup setting below.
 
-1. Open **Settings** via the cog icon (or press `Ctrl+.`)
-2. Go to the **General** tab
-3. Toggle **Registry Lookup** to the **ON** position
+## Recognise files during import
 
-A unique **Registry UUID** will be generated for your system on first enable. It is used solely for deduplication, so the same user does not submit the same mod entry multiple times.
+Enable **Settings → General → Registry Lookup**, then **Apply Changes**. You can also choose it during guided setup. It is off by default.
 
-Once enabled, the lookup runs automatically each time you add a file to the catalog via the **Add to Catalog** dialog. Files added on-the-fly from the Install form's **Configuration** tab also trigger a lookup.
+When adding a file through the normal or archive importer, the app looks up its content hash. A match can supply metadata for you to review before confirming. You can change the name or other values to suit your collection.
 
-## Privacy & Control
+For [linked libraries](/guides/linked-libraries/), adding selected files can enrich their metadata. **Rescan** can enrich already-linked files too, without adding them again or overwriting manual edits, including fields you deliberately cleared.
 
-- Registry lookups are **opt-in**. The feature is disabled by default.
-- You can disable it at any time. Disabling stops both outgoing submissions and incoming lookups.
-- Existing catalog entries are unaffected.
-- Submissions are **only sent when you provide a URL**. If you never fill in a URL field, no data is ever submitted.
-- If you prefer to keep your mod catalog completely local, simply leave the feature disabled.
+### No match or no connection
 
-## Searching the Registry
+Matching identifies an exact file version, not just its filename. A different release, modified file or ZIP wrapper can have a different hash from the recognised mod inside it.
 
-From the **Launch view**, the search bar queries not only your local game instances and mod catalogue, but also the **UAC Registry**, so you can discover mods by name without leaving the app.
+No match is normal: enter the metadata yourself and use the file locally. If the Registry is unavailable, local imports and linking can continue without its metadata. Rescan a linked library later to try enrichment again.
 
-Results appear in a dedicated **UAC Registry** section showing family name, version, category, and download links. Click a link to open the mod's ModDB, GitHub, or forum page.
+## Contributions and data sent
 
-## Technical
+When lookup is enabled, imports with a source URL may also contribute metadata to a review queue. This happens for an unknown file or when the importer can supply a new source URL or fill a missing version. Catalogue edits can also submit metadata for an unknown file with a URL. Contributions are reviewed before appearing in the active Registry.
 
-The Registry API lives at `https://db.uac-soft.online`. It exposes these endpoints:
+The app sends:
 
-- `GET /mod/:hash`: Look up a mod by its MD5 hash. Returns metadata if found.
-- `POST /mod/pending`: Submit a mod to the pending review queue.
-- `GET /api/mods?q=...`: Search the registry by name.
+- The file's content hash for matching.
+- For a contribution: suggested name, source URL, and any supplied version, category, sidecar flag and dependency/load-order information.
+- A persistent random **Registry UUID** with contributions, generated when you first enable the feature.
 
-Lookups are performed asynchronously and do not block the catalog workflow. If the Registry is unreachable, the file is added locally without metadata, and no error is shown.
+These requests do not upload the mod file's contents or linked-library root paths. A random identifier is not the same as a promise of complete anonymity; the UUID persists between contributions. Only include metadata and source URLs you intend to contribute.
 
-Submitted entries go through a manual review process before being approved into the active Registry. This ensures the database remains accurate and free of spam.
+## Turn automatic lookup off
+
+Disable **Registry Lookup** in General and click **Apply Changes**. Automatic metadata lookups and metadata submissions stop. Existing local catalogue entries and their metadata stay available. The saved UUID may remain, but it does not keep submissions enabled.
+
+This controls automatic file metadata integration. Browsing the Registry or entering an online search still contacts the selected service. Turning off automatic lookup does not turn those explicit online actions into offline searches.
+
+## Related guides
+
+- [Add Mod Files to Your Catalog](/guides/mod-files/)
+- [Linked Libraries](/guides/linked-libraries/)
+- [Creating a Protocol](/guides/creating-protocol/)
+- [Sharing and Importing Protocols](/guides/sharing-protocols/)

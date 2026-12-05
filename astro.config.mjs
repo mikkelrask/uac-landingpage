@@ -46,6 +46,7 @@ export default defineConfig({
 						{ label: "Creating a Protocol", slug: "guides/creating-protocol" },
 						{ label: "Add Mod Files", slug: "guides/mod-files" },
 						{ label: "Linked Libraries", slug: "guides/linked-libraries" },
+						{ label: "Sharing and Importing Protocols", slug: "guides/sharing-protocols" },
 						{ label: "Add Base Game WAD", slug: "guides/base-game-wad" },
 						{ label: "Player Progress", slug: "guides/player-progress" },
 						{ label: "Troubleshooting", slug: "guides/troubleshooting" },

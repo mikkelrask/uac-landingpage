@@ -42,3 +42,5 @@ Use **Test** to try the current setup, close the game to return, and adjust it a
 On Launch, choose **Launch** on its card. Use **Adjust** to change an existing protocol. See [Troubleshooting](/guides/troubleshooting/) if the game cannot find a file or engine.
 
 Imports into the catalogue persist independently of this form. Leaving without creating a protocol does not undo an earlier **Import and add**.
+
+To move a setup between players, see [Sharing and Importing Protocols](/guides/sharing-protocols/).
