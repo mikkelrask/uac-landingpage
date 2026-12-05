@@ -15,7 +15,7 @@ These shortcuts work inside the app, not as system-wide hotkeys. Single-letter n
 | `w` | Go to Install → WAD Files |
 | `l` | Go to Launch |
 | `Ctrl + .` | Open Settings (`Cmd + .` on macOS) |
-| `?` | Open Keyboard & Protocols |
+| `?` | Open shortcut reference |
 
 ## Search and compact navigation
 

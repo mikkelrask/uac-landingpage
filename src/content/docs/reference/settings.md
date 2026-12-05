@@ -60,6 +60,8 @@ Select an engine in the inventory to edit its name, executable path, version and
 
 Use **Scan Path**, **Add Port** or **Get Port** to add engines, then **Apply Changes**. See [Manage Source Ports](/guides/source-ports/) and [Downloading Source Ports](/guides/downloading-source-ports/).
 
+<span id="wad-config"></span>
+
 ## Base games
 
 Select a base game in the inventory to edit its **Display name**, **Launch Arguments**, **Additional Parameters**, or **Hide from Interface** setting. **Change icon** selects an image; **File Source** shows the WAD path. **Make default** sets the base game prefilled for new protocols. Selecting a row does not change the default.
@@ -67,6 +69,8 @@ Select a base game in the inventory to edit its **Display name**, **Launch Argum
 The FreeDoom controls download **FreeDoom (Phase 1 + 2)** or the deathmatch-only **FreeDM**, verify the files, and install them in WAD Assets. Downloads start immediately. See [Add a Base Game WAD](/guides/base-game-wad/) for importing your own game data.
 
 Choose a source port per protocol or set its default under Source Ports; there is no per-WAD Engine Runtime field here.
+
+<span id="advanced"></span>
 
 ## Theme lab
 

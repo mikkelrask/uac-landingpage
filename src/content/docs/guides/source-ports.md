@@ -5,6 +5,8 @@ description: Add, edit and choose the engines used by your protocols.
 
 A source port is the engine that runs your game data and mods. You can register different engines, or several versions of the same engine, and choose one per protocol.
 
+<span id="accessing-source-ports"></span>
+
 Open **Settings → Source Ports**. The inventory on the left selects the entry you are editing; the detail panel contains its settings. Changes are staged until **Apply Changes**. **Cancel** discards entry edits.
 
 ## Scanning for source ports

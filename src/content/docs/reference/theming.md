@@ -41,6 +41,8 @@ The values use the **HSL color model**:
 - **lightness**: 0–100% (brightness; `0%` = black, `100%` = white)
 
 
+<span id="all-available-variables"></span>
+
 #### Common variables
 
 **Background layers:**

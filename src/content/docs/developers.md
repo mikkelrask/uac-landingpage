@@ -1,359 +1,211 @@
 ---
 title: For Developers
-description: "Technical details about UAC Launch Control: architecture, setup, API, and contribution guide."
+description: Build the launcher, understand its storage and import boundaries, and find the current local API.
 ---
 
-A little about the technical details of the **UAC Launch Control** app. If you want to contribute, or build it for yourself, read on.
+[UAC Launch Control](https://github.com/mikkelrask/uaclaunchcontrol) is an Electron desktop app. The player documentation describes the interface; this page covers the implementation and contribution workflow.
 
-You can also check out the more detailed explanation about the project and its structure on **[DeepWiki](https://deepwiki.com/mikkelrask/uaclaunchcontrol)**.
+## Tech stack
 
-> If you find documentation that differs from the application, please open an issue with the application version and the affected instructions.
+- Electron main process and a sandboxed renderer, connected through a preload bridge.
+- React 19, TypeScript, Tailwind CSS v4 and shared UI components.
+- Wouter with **hash-based routing**, including the Install tab query parameter.
+- TanStack Query for server state, React Hook Form and Zod for forms and validation.
+- A local Express API, filesystem-backed JSON storage, and Vitest tests.
+- electron-vite for development/builds and electron-builder for platform packages.
 
-## Architecture
-
-### Technology Stack
-
-- **Frontend**: React 19 + TypeScript + TailwindCSS v3
-- **Backend**: Express.js API server
-- **Desktop**: Electron with electron-vite
-- **Build Tool**: Vite (for the renderer)
-- **File Watching**: Chokidar for real-time WAD directory synchronization
-- **State Management**: TanStack Query (React Query)
-- **UI Components**: Radix UI + shadcn/ui
-- **Routing**: wouter (path-based; tab state via URL query params, e.g. `/install?tab=files`)
-- **Icons**: Lucide React + Nerd Font (Atkinson Mono Nerd Font)
-
-### Application Structure
-
-```
-uaclaunchcontrol/
-├── src/
-│   ├── main/
-│   │   ├── index.ts          # Electron main process
-│   │   └── server/
-│   │       ├── index.ts      # Server setup (port 7666), CORS, logging
-│   │       ├── routes.ts     # REST API endpoints
-│   │       ├── storage/      # JSON persistence, imports and WAD synchronization
-│   │       │   ├── index.ts          # Public storage exports
-│   │       │   ├── core.ts           # Initialization, settings, paths and hashing
-│   │       │   ├── paths.ts          # Storage locations
-│   │       │   ├── doom-versions.ts  # Base-game scans and WAD watcher
-│   │       │   ├── wad-identity.ts   # Content identification and ordering
-│   │       │   ├── mod-catalog.ts    # Catalog imports, reuse and deletion
-│   │       │   ├── protocols.ts      # Protocol configuration persistence
-│   │       │   ├── archive-io.ts     # Archive scanning and extraction
-│   │       │   └── image-resize.ts   # Image resizing
-│   │       └── services/
-│   │           ├── fileService.ts     # File system operations
-│   │           ├── freedoomService.ts # FreeDoom manifest fetch + download
-│   │           ├── gameService.ts     # Game/protocol management
-│   │           ├── gameplayWatchers.ts # Session/process monitoring
-│   │           ├── playerService.ts   # Player data/achievements
-│   │           └── portService.ts     # Source port installation/selection
-│   ├── preload/
-│   │   └── index.ts/.d.ts    # Electron preload bridge
-│   └── renderer/
-│       └── src/
-│           ├── main.tsx      # React entry
-│           ├── App.tsx       # Root: router, auto-updater, modals
-│           ├── api.ts        # Fetch-based API client (localhost:7666)
-│           ├── pages/        # GamesPage (/), InstallPage (/install), not-found
-│           ├── components/   # Custom components (CatalogManager, GameCard, etc.)
-│           │   └── ui/       # shadcn/ui primitives (40+ components)
-│           ├── hooks/        # useAutoUpdater, useToast, useMobile
-│           ├── lib/          # gameService, fileService, queryClient, utils
-│           ├── icons/        # DoomVersionIcon + PNG assets
-│           └── assets/       # Fonts, images, logos
-└── src/shared/
-    ├── schema.ts             # All interfaces: IProtocol, IModFile, IDoomVersion, etc.
-    ├── debug.ts              # DEBUG-gated logging helper
-    └── categories.ts         # Mod file catalog categories
-```
-
-### Data Flow
-
-1. **Electron (Main)** starts and spawns the Express API server on port `7666`.
-2. **Express Server**, bound to `127.0.0.1` with CORS restricted to the app origins, manages JSON file storage at `~/.config/uac/`:
-   - `settings.json`: App settings (paths, preferences)
-   - `doomVersions.json`: Configured Doom versions/WADs
-   - `modFileCatalogue.json`: Catalog of available mod files
-   - `mods/`: Individual Protocol configurations as JSON files
-3. **Chokidar** watches the WAD files directory for changes and syncs Doom versions automatically.
-4. **Renderer** (React app) communicates with the API server via HTTP fetch.
-5. **Media Proxy**: Images served via both `/api/media?path=` and `/images/:fileName` to bypass Electron security restrictions.
-6. **Auto-Update**: Uses `electron-updater` with GitHub releases.
+Use the application's `package.json` and lockfile for exact dependency versions.
 
 ## Getting Started
 
-### Prerequisites
+Use Node.js 24 to match the current build workflow, and npm:
 
-- Node.js 22 LTS (the version used by CI)
-- npm or pnpm
-- GZDoom (or similar source port) installed on your system
-
-```bash
-# Clone the repository
+```sh
 git clone https://github.com/mikkelrask/uaclaunchcontrol.git
 cd uaclaunchcontrol
-
-# Install dependencies
-npm install
-```
-
-### Development
-
-```bash
-# Run in development mode (with hot reload)
+npm ci
 npm run dev
 ```
 
-This will:
-- Start the Vite dev server for the renderer (with proxy to Express on port 7666)
-- Start the Electron main process
-- Start the Chokidar WAD watcher for real-time sync
+Development starts the Electron application and renderer tooling. The local API listens on `127.0.0.1:7666`; avoid running two launcher backends on the same port. Normal development uses your local launcher data, so use disposable data or the fixture smoke tools when testing destructive storage changes.
 
-```bash
-# TypeScript type checking
+### Build and validate
+
+```sh
 npm run typecheck
-
-# Lint and format
 npm run lint
-npm run format
-
-# Build for your current platform
+npm test
 npm run build
 ```
 
-### Platform-specific builds
+`build` includes type checking and creates the main, preload and renderer outputs under `out/`. Package commands are `npm run build:linux`, `npm run build:win` and `npm run build:mac`; platform prerequisites still apply. `npm run build:unpack` creates an unpacked build for local inspection.
 
-```bash
-npm run build:win    # Windows
-npm run build:mac    # macOS
-npm run build:linux  # Linux
-npm run build:unpack # Build + unpacked directory (for testing)
+Targeted UI checks are available after building:
+
+```sh
+npm run settings:smoke
+npm run onboarding:smoke
+npm run protocols:smoke
+npm run libraries:smoke
+npm run header:smoke
 ```
 
-Built applications will be in the `dist/` directory.
+These tools use disposable profiles and fixture APIs rather than modifying the real collection. They check actual built-renderer behaviour, including settings drafts, bulk imports, linked-library recovery and responsive navigation. See each script in `tools/` for screenshot output variables and its scope. The translation workflow has separate `i18n:*` scripts; do not assume an implemented locale selector is enabled in the release UI.
 
-## Configuration
+## Architecture
 
-Done via the application settings (cog icon in the top right corner), but everything is also stored in plain text JSON files, so you can edit them manually if you want to. All paths support tilde (`~`) expansion.
+The main implementation areas are:
 
-### Storage Location
-
-All application data is stored in `~/.config/uac/`:
-
+```text
+src/
+├── main/
+│   ├── index.ts                     Electron lifecycle and IPC
+│   └── server/
+│       ├── index.ts                 Local server startup and CORS
+│       ├── routes.ts                HTTP routes and request handling
+│       ├── services/                Launching, downloads and remote lookups
+│       └── storage/
+│           ├── core.ts              Defaults, settings and path resolution
+│           ├── protocols.ts         Protocol JSON persistence
+│           ├── mod-catalog.ts       Catalogue, WAD and config operations
+│           ├── mod-file-copy.ts     Shared managed-copy naming/collisions
+│           ├── local-libraries.ts   Scan jobs, selected additions and relinking
+│           ├── library-paths.ts     Root/path validation, availability and cache
+│           ├── library-enrichment.ts Registry metadata and manual-edit protection
+│           └── catalog-persistence.ts Catalogue persistence/mutations
+├── preload/                         Typed Electron bridge
+├── renderer/src/
+│   ├── App.tsx                      Hash router
+│   ├── api.ts                       Local API client and Registry submission guard
+│   ├── pages/                       Launch, Install, Registry and related views
+│   ├── components/                  Shared UI and feature components
+│   ├── hooks/                       Catalogue import/edit and other workflows
+│   └── lib/install/                 Selection handoff, JSON/BAT import and matching
+└── shared/                          Schemas, categories, file selection and metadata rules
 ```
+
+The main process starts the local server and loads the renderer. The renderer uses HTTP for storage/game operations and the preload bridge for native integration. Settings changes invalidate affected queries; query contracts are documented alongside `src/renderer/src/lib/queryCacheContracts.ts`.
+
+Single-letter navigation, compact search focus and Install-tab switching are handled by Header. Treat URL hash/query state and the tab-switch event together when changing that navigation.
+
+## Storage and defaults
+
+The metadata root is `~/.config/uac/`, with `~` resolved to the user's home directory on every platform. It is not necessarily the home of every mod, save or engine: settings can choose other managed directories, manually registered engines stay at their executable paths, and linked libraries remain external.
+
+Default layout:
+
+```text
 ~/.config/uac/
-├── settings.json           # App settings (paths, preferences)
-├── doomVersions.json       # Configured Doom versions/WADs
-├── modFileCatalogue.json   # Catalog of available mod files
-├── mods/                   # Individual mod configurations
-│   ├── 1.json
-│   ├── 2.json
-│   └── ...
+├── settings.json
+├── doomVersions.json
+├── modFileCatalogue.json
+├── localLibraries.json             Linked roots and scan preferences
+├── libraryScanCache.json           Cached file identities for library scans
+├── playerData.json
+├── .first-run-complete
+├── mods/                          Configurable Mod configurations root
+│   ├── <protocol-id>.json
+│   └── files/                     Managed mod copies
+├── wads/                          Configurable WAD Assets
+├── saves/                         Configurable default Save files
+├── ports/                         In-app engine downloads
 ├── data/
-│   ├── images/             # Imported/downloaded images
-│   └── cfgs/               # Per-protocol engine configuration copies
-├── logs/                   # Latest console output per protocol (<id>.log)
-├── playerData.json         # Player statistics, rank and achievements
-├── freedoom/               # Downloaded FreeDoom/FreeDM IWADs
-├── .first-run-complete     # First-run completion marker
-└── saves/                  # Default game save directory
+│   ├── images/                    Imported protocol artwork
+│   └── cfgs/                      Stored templates and private protocol configs
+└── logs/                          Recent per-protocol launch logs
 ```
 
-### Default Settings
+Screenshots default to `~/Pictures/UAC Launch Control/screenshots`. Current defaults are defined in `storage/core.ts`; path constants are in `storage/paths.ts`. The UI's **Mod configurations** label maps to `modsDirectory`; managed file copies use its `files/` subfolder. Changing this setting is not a library import or a general data-migration operation.
 
-```json
-{
-  "sourcePorts": [],
-  "defaultSourcePortId": null,
-  "defaultDoomVersionId": null,
-  "theme": "dark",
-  "savegamesPath": "~/.config/uac/saves",
-  "modsDirectory": "~/.config/uac/mods",
-  "screenshotsPath": "~/Pictures/UAC Launch Control/screenshots",
-  "databaseLinkPresets": [
-    { "name": "MODDB", "url": "https://www.moddb.com/games/doom-ii" },
-    { "name": "ZDOOM", "url": "https://forum.zdoom.org/" },
-    { "name": "DOOMWORLD", "url": "https://www.doomworld.com/" },
-    { "name": "ITCH", "url": "https://itch.io/game-mods/tag-doom" }
-  ],
-  "selectedPresetIndex": 0,
-  "wadFilesDirectory": "~/.config/uac/wads",
-  "autoUpdateEnabled": true,
-  "registryLookupEnabled": false,
-  "showLaunchPreview": true,
-  "uiScale": 100
-}
-```
+Use storage APIs instead of editing JSON while the app runs. Preserve existing catalogue identities and metadata when adding migrations. Base-WAD identification is content-aware; seed hash data and fallback names are handled separately from mod catalogue metadata.
 
-## API Endpoints
+## Catalogue and protocol boundaries
 
-The Express server exposes the following REST API on `localhost:7666`:
+### Bulk selection
 
-### Protocols (game instances)
-- `GET /api/protocols`: List all protocols (optional `?version=` and `?search=` query params)
-- `GET /api/protocols/:id`: Get a specific protocol
-- `POST /api/protocols`: Create a protocol
-- `PUT /api/protocols/:id`: Update a protocol
-- `DELETE /api/protocols/:id`: Delete a protocol
-- `POST /api/protocols/:id/launch`: Launch a protocol (spawns source port)
-- `POST /api/protocols/test-launch`: Test a launch configuration without saving
-- `POST /api/protocols/:id/playtime`: Record playtime for a protocol
+`shared/mod-file-selection.ts` resolves selected catalogue IDs against one snapshot. It expands each saved flat dependency list in relative order, retains the selected file and removes duplicates by content identity. It reports missing selected IDs and dependency hashes separately. It does not copy files or save a protocol.
 
-### FreeDoom
-- `GET /api/freedoom/manifest`: Fetch the current FreeDoom release manifest
-- `POST /api/freedoom/download`: Download a FreeDoom bundle (`phase12` or `freedm`)
+Both the Configuration picker and Mod Files **Create Protocol** action use this resolver. The latter hands files to Configuration for review. Keep selection stable across filters, preserve the order of selection, and avoid re-registering catalogue files when saving a protocol.
 
-### Doom Versions / WADs
-- `GET /api/versions`: List all Doom versions
-- `PUT /api/versions`: Save all Doom versions (full array replace)
-- `GET /api/versions/:slug`: Get Doom version by slug
-- `PUT /api/versions/:id`: Update a single Doom version
-- `POST /api/wads/import`: Import a .wad file with MD5-based renaming
+### Managed imports
 
-### Mod File Catalog
-- `GET /api/mod-files/catalog`: List catalog files
-- `POST /api/mod-files/catalog`: Add file to catalog
-- `PUT /api/mod-files/catalog/:id`: Update catalog entry
-- `DELETE /api/mod-files/catalog/:id`: Delete catalog entry
-- `POST /api/mod-files/hash`: Compute MD5 hash of a file
-- `POST /api/mod-files/move`: Move file to mod folder with hash-based naming
-- `POST /api/mod-files/unzip-scan`: Scan a zip archive for supported files
-- `POST /api/mod-files/unzip-import`: Import files from a zip archive
-- `POST /api/mod-files/unrar-scan`: Scan a RAR archive for supported files
+Regular files and archive import paths share managed-copy logic. Preserve an available original filename, reuse matching content and append a content hash only when another file owns the destination name. Existing hash-named files are not renamed. Destination reservation and exclusive creation protect existing files during collisions and concurrent copies.
 
-### Settings
-- `GET /api/settings`: Get expanded application settings
-- `PUT /api/settings`: Update settings
+Base-WAD imports have a separate naming policy and still append their hash. Do not apply a mod-filename change to WAD storage accidentally.
 
-### Media & Files
-- `GET /api/media?path=`: Proxy for serving local files safely
-- `GET /images/:fileName`: Serve images from the images directory
-- `POST /api/screenshots/upload`: Upload/copy a screenshot to images dir
-- `GET /api/screenshots/:fileName/content`: Fetch a screenshot's image data
-- `POST /api/screenshots/import`: Import a screenshot
-- `POST /api/protocol/download-image`: Download an image from a URL
-- `POST /api/move-file`: Move a file from one path to another
-- `POST /api/file-read`: Read a text file's contents
-- `POST /api/dialog/open`: Open native file/folder picker (supports tilde)
+### Linked libraries
 
-### Configs
-- `POST /api/configs/blank`: Create a blank `settings.cfg` for a mod file
+A linked entry identifies its library and relative path, with a content hash pinning the expected bytes. Availability is derived as available, offline, missing or changed; avoid serialising a stale resolved absolute path as a portable identity.
 
-## Path Aliases
+Scans preview eligible files, use cached identities where valid, and add only confirmed selections. ZIP linking requires explicit as-is consent; the scanner skips RAR/7z rather than extracting arbitrary packages. Regular archive import remains the extraction workflow. Linked libraries use explicit rescans, distinct from the WAD directory watcher.
 
-Defined in `electron.vite.config.ts` (legacy) or Vite config:
+Rescanning can enrich existing linked entries when lookup is enabled. Registry metadata provenance/manual overrides prevent subsequent enrichment from overwriting edits, including empty values. Keep Registry failures separate from valid lookup misses. Unlinking/removing linked entries must never delete source files.
 
-- `@/`: Maps to `src/renderer/src/` (e.g. `@/components/ui/button`)
-- `@shared/`: Maps to `src/shared/` (e.g. `@shared/schema`)
+## Local HTTP API
 
-## Styling
+The API supports the desktop app; it is not a stable public or hosted API. Use [the current routes](https://github.com/mikkelrask/uaclaunchcontrol/blob/main/src/main/server/routes.ts), shared types and renderer client for exact payloads. The groups below are an orientation, not an exhaustive generated contract.
 
-- TailwindCSS v3 with class-based dark mode
-- Custom app utility classes: `bg-app-primary`, `bg-app-secondary`, `text-app-primary`, `text-app-muted`, `border-app`, `bg-accent-highlight`
-- Font: **Aldrich** (sans, bundled via `@font-face`), with Atkinson Mono Nerd Font as fallback for icon glyphs
-- UI components in `src/renderer/src/components/ui/` (40+ shadcn/ui primitives)
+### Protocols and base games
 
-## Dialog Pattern
+- `GET/POST /api/protocols`, `GET/PUT/DELETE /api/protocols/:id`
+- `POST /api/protocols/test-launch`, `POST /api/protocols/:id/launch`
+- `POST /api/protocols/:id/playtime`
+- `GET/PUT /api/versions`, `GET /api/versions/:slug`, `PUT /api/versions/:id`
+- `POST /api/wads/import`
 
-All dialogs follow a consistent pattern modeled on `SettingsDialog.tsx`:
+### Catalogue and archive import
 
-```tsx
-<Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-  <DialogContent className="bg-app-primary shadow-2xl border-app max-w-4xl p-0 overflow-hidden flex flex-col">
-    {/* Full-bleed header bar */}
-    <div className="flex items-center justify-between p-4 border-b border-app bg-app-secondary">
-      <div className="flex items-center gap-3">
-        <div className="p-2 bg-accent-highlight/10 rounded-md">
-          <Icon className="w-5 h-5 text-accent-highlight" />
-        </div>
-        <div>
-          <DialogTitle className="text-xl font-bold tracking-tight text-app-primary lowercase">
-            title_text
-          </DialogTitle>
-          <DialogDescription className="text-xs font-semibold font-mono text-app-muted uppercase tracking-widest opacity-80">
-            UAC Launch Control // Description
-          </DialogDescription>
-        </div>
-      </div>
-    </div>
+- `GET/POST /api/mod-files/catalog`, `PUT/DELETE /api/mod-files/catalog/:id`
+- `POST /api/mod-files/hash`, `GET /api/mod-files/catalog/search`
+- `POST /api/mod-files/selection` with `fileIds` for ordered bulk resolution
+- `POST /api/mod-files/archive-scan`, `POST /api/mod-files/archive-import`
 
-    {/* Body */}
-    <div className="flex-1 overflow-y-auto p-4">...</div>
+The archive endpoints handle supported compressed formats through one workflow; legacy separate unzip/unrar endpoints are not the current interface.
 
-    {/* Full-bleed footer bar */}
-    <DialogFooter className="bg-app-secondary border-t border-app p-4 shrink-0">
-      <Button variant="outline" onClick={onClose}>Cancel</Button>
-      <Button className="bg-accent-highlight text-white">Confirm</Button>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
-```
+### Linked libraries
 
-## Keyboard Shortcuts
+- `GET /api/local-libraries`
+- `POST /api/local-libraries/scans` to start a preview
+- `GET/DELETE /api/local-libraries/scans/:id` to poll/cancel it
+- `POST /api/local-libraries/scans/:id/import` to confirm selected relative paths
+- `PUT /api/local-libraries/:id` to relink a root
+- `DELETE /api/local-libraries/:id` to unlink registrations
 
-Defined in `Header.tsx`. All single-letter shortcuts are lowercase and disabled when typing in an input/textarea:
+### Settings, downloads and profile
 
-| Key | Action |
-|-----|--------|
-| `/` | Focus search input |
-| `i` | Go to Install > Configuration tab |
-| `m` | Go to Install > Mod Files tab |
-| `w` | Go to Install > WAD Files tab |
-| `l` | Go to Launch page |
-| `Ctrl+.` | Open Settings |
-| `?` | Show keyboard shortcuts modal |
+- `GET/PUT /api/settings`, `GET /api/settings/default-paths`
+- `GET /api/settings/scan-ports`
+- `GET /api/ports/releases`, `POST /api/ports/download`
+- `GET /api/freedoom/manifest`, `POST /api/freedoom/download`
+- `GET /api/first-run`, `POST /api/first-run/dismiss`, `POST /api/first-run/reenable`
+- `GET/PUT /api/player-data`, with stats/achievement routes below that group
 
-Global shortcuts use URL query params (`/install?tab=files`) + custom DOM events (`uac:switch-tab`) since wouter only tracks pathname.
+### Configs, artwork and search
 
-## Shared Types
+Config routes include blank/copy-for-protocol, hash/upload and read/write-by-key operations under `/api/configs`. Artwork uses upload/import/content routes under `/api/screenshots`, and stored images are served under `/images/:fileName`.
 
-All interfaces in `shared/schema.ts` use `I` prefix:
+Search routes include `/api/search/registry` and `/api/search/idgames`, with idgames download/import operations. Native file selection is also exposed through `/api/dialog/open`. Preserve literal-route precedence when adding routes near parameterised handlers.
 
-- **IProtocol**: Game instance/protocol (title, description, files, source port, etc.)
-- **IModFile**: Individual mod file entry (path, hash, type, load order)
-- **IDoomVersion**: Base game/WAD configuration (name, slug, executable, icon)
-- **ISourcePort**: Source port executable configuration (name, family, path, default flag)
-- **IDatabaseLink**: Preset database link (name + URL) for the nav shortcut
-- **IAppSettings**: Application settings (paths, theme, toggles, database links)
-- **IUpdateInfo**: Auto-update status (version, release notes, download progress)
-- **IPlayerData** / **IPlayerStats** / **IAchievementState**, Player stats & achievements
-- **IDoomVersionDelta**: WAD watcher change notification
-- **IInstallType**: Supported install type descriptor
-- **IVersionData**: FreeDoom manifest version info
-- **IResponseMessage**: Generic API response wrapper
+## Registry integration
 
-## Development Notes
+Player-facing behaviour is documented in [UAC Registry](/reference/uac-registry/). Registry URLs are centralised in `src/shared/registry-config.ts`; the API host is an implementation detail, separate from the browse frontend.
 
-### TypeScript Configuration
+File metadata lookup uses the content hash (`GET /mod/:hash`). Contributions use `POST /mod/pending`, with suggested name, URL, optional version/category/sidecar metadata and serialised hash-to-offset load order. Contributions carry `X-UAC-UUID`, a persistent random installation identifier. The shared `api.submitToPending` boundary reads saved settings immediately before sending and requires both enabled lookup and a UUID. Keep this consent guard shared across imports and catalogue edits.
 
-The project uses separate TypeScript configurations:
+Linked enrichment has its own setting gate and provenance handling; it does not submit the linked file contents. Explicit browsing/search is separate from automatic metadata integration.
 
-- `tsconfig.node.json`: Server code
-- `tsconfig.web.json`: Renderer process (includes `shared` via composite)
+The embedded Registry frontend hands protocol JSON to the app through a `uac-install` message. `registryInstall.ts` validates the origin and payload before routing it through the same review flow used for a dropped export. Keep the receiver's expected origin tied to the configured frontend URL.
 
-### Code Style
+## Protocol interchange
 
-- TypeScript strict mode, files: `.ts` / `.tsx`
-- No semicolons, single quotes, 100 char print width, no trailing commas (Prettier)
-- PascalCase for components, camelCase for hooks (`use` prefix), kebab-case for files
-- PascalCase with `I` prefix for types (`IMod`, `IModFile`)
-- Use `cn()` from `@/lib/utils` for conditional class merging
-- Errors displayed via `useToast()` hook
+Current JSON exports use `format: "uac-modpack"` and version `"1.1"`. The ordered `files` array carries content hashes/URLs; order is its array position, not catalogue dependency metadata. Readable referenced config contents and local artwork can be embedded. Binaries, IWADs, engines and linked roots are not bundled.
 
-### State Management
+`useExportModpack.ts`, `applyModpackImport.ts`, `useJsonDrop.ts` and their tests define the current behaviour. Keep missing entries interleaved with matched files in the exported order. A hash-pinned missing file must not be satisfied by a same-named different version. The BAT parser reads recognised launch information rather than executing the script.
 
-- **Server state**: TanStack Query (`useQuery`, `useMutation`) with `staleTime: Infinity`
-- **Local state**: `useState`
-- **Global UI**: React Context (rare)
-- **Query keys**: Use URL paths as keys: `['/api/mods']`, `['/api/mod-files/catalog']`, `['/api/settings']`
+## Contribution conventions
 
-## Recommended IDE Setup
+Use the existing TypeScript schemas and component patterns. Prettier uses single quotes, no semicolons, a 100-character print width and no trailing commas. Format the files you touch and run the relevant checks. Avoid duplicating import, copy or dependency-resolution logic across entry points.
 
-- [VSCode](https://code.visualstudio.com/)
-- Extensions:
-  - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-  - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
-  - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
+Add regression coverage at the boundary that exhibits a bug: storage tests for copying/relinking, shared resolver tests for ordering, submission tests for consent, and fixture UI checks for workflows or responsive behaviour. Respect query invalidation contracts when mutating saved state.
+
+The [build workflow](https://github.com/mikkelrask/uaclaunchcontrol/blob/main/.github/workflows/build.yml) tests/builds on Linux, Windows and macOS and creates a **draft** GitHub release for release tags. Version promotion scripts can commit, tag and push; do not run them just to refresh documentation.
