@@ -1,6 +1,6 @@
 ---
 title: Add Mod Files to Your Catalog
-description: Import mod files, choose files in bulk, and build protocols from your catalogue.
+description: Import mod files, create protocols, remove entries in bulk and optionally bin copied originals.
 ---
 
 The **catalogue** indexes the mod files UAC Launch Control knows about. A file can be a managed copy imported by the app or a reference to a file in a [linked library](/guides/linked-libraries/). You can reuse either kind in multiple protocols.
@@ -17,6 +17,14 @@ If **Registry Lookup** is enabled, recognised files can have their metadata fill
 
 Confirm the import to register the file. Imported catalogue entries remain available even if you leave a protocol form without saving it.
 
+### Create a protocol after import
+
+From version **1.2.1**, the success notification offers **Create Protocol**. It opens Configuration with that import's files and known dependencies ready for review. The same action is available after linking files or adding a downloaded Registry mod.
+
+The action stays in the header's **Notifications** history after the popup closes, including after restarting the app. It uses the current catalogue entries, so keep the files registered and available. Choosing it prepares the form; save the protocol separately after reviewing its label, engine, base game and load order.
+
+When using **Import and add** inside an existing protocol, the imported files join that draft directly.
+
 ### Compressed downloads: unpack or keep as-is?
 
 A ZIP can be either a loadable mod or a package containing the actual mod files. Use the mod author's instructions to decide:
@@ -28,6 +36,20 @@ A ZIP can be either a loadable mod or a package containing the actual mod files.
 Container support varies by engine. A ZIP containing another PK3 plus a readme usually needs unpacking; the ZIP itself is not necessarily the file the engine should load.
 
 [Linked libraries handle ZIPs explicitly](/guides/linked-libraries/#zip-files); they never unpack archives while scanning.
+
+### Move the original to the system bin
+
+From version **1.2.1**, import dialogs include **Move original to bin**. It starts unchecked. To preselect it for future imports, enable **Move originals to the system bin by default** under [Settings → General → Launch behaviour](/reference/settings/#launch-behaviour), then **Apply Changes**. Changing the checkbox for one import does not change that saved default.
+
+UAC moves an original to the system bin only after saving and verifying its managed copy. The imported file remains available to the catalogue and protocols.
+
+- Linked-library originals and files already managed by UAC are kept.
+- A duplicate import that needs no new managed copy keeps its original.
+- Extracting only part of an archive keeps the archive. Cleanup is disabled when any contents are unselected or skipped, including unimported readmes or launch scripts.
+- Importing a supported archive **as is** copies the whole archive, so it can use source cleanup too.
+- If the import fails, its original stays in place. If moving to the bin fails, the import still succeeds and its notification explains that the original could not be moved.
+
+Use the system bin's restore action if you later need a moved original. See [cleanup troubleshooting](/guides/troubleshooting/#the-original-was-not-moved-to-the-bin) if it was kept unexpectedly.
 
 ## Add catalogue files to a protocol
 
@@ -64,6 +86,14 @@ The delete action removes the catalogue entry:
 - For a **linked file**, the source file stays in its library. There is no option to delete the original through this action.
 
 Existing protocols may need their missing files resolved if you remove entries or stored files they rely on.
+
+### Remove several files
+
+From version **1.2.1**, tick files in the Mod Files table and choose **Delete selected**. Selections can span pages and filters; review the confirmation's list, including selections currently hidden by a filter.
+
+Removal defaults to catalogue entries only. To delete managed files as well, select the separate disk-deletion checkbox. Mixed selections leave every linked-library original untouched; an entirely linked selection has no filesystem-delete option.
+
+Deleting managed files from disk is permanent and can prevent protocols using them from launching. This is separate from **Move original to bin**, which only cleans up import sources. Check the completion message for files that could not be deleted; catalogue removal can succeed even when a file remains on disk.
 
 ## Storage and filenames
 

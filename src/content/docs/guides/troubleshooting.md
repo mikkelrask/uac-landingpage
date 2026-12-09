@@ -51,6 +51,20 @@ Acquire the correct versions through the offered download/source links, or use *
 
 For an offline linked file, reconnect or relink the library first. See [Sharing and Importing Protocols](/guides/sharing-protocols/#resolve-missing-files).
 
+## The original was not moved to the bin
+
+Source cleanup is off by default. Select **Move original to bin** in the import dialog, or save its default under **Settings → General → Launch behaviour**. The setting preselects the checkbox; you can still turn it off for an individual import.
+
+Linked-library originals, UAC-managed files and duplicate sources needing no new managed copy are kept. Archives with skipped or unselected contents are also kept, including unimported readmes or launch scripts.
+
+If the system bin is unavailable or the source cannot be safely moved, the notification explains that cleanup did not complete. The successful managed import stays available. A failed import does not bin its source. See [source cleanup](/guides/mod-files/#move-the-original-to-the-system-bin).
+
+## A protocol notification cannot find its files
+
+Open the header's **Notifications** history to find a **Create Protocol** action after its popup closes. The action uses the current catalogue, so a file removed after the notification was recorded may no longer be available. Check Mod Files, restore or reimport the required file, and select the files there if the old notification is no longer applicable.
+
+For linked files, reconnect or relink the library first. Preparing the form does not restore deleted files or save a protocol automatically.
+
 ## Registry lookup is offline or finds nothing
 
 A different file version or wrapper archive may simply have no match. Enter metadata manually and continue using local files. Automatic lookup is optional under Settings → General; save its setting with Apply Changes. For already-linked files, Rescan can retry enrichment later.

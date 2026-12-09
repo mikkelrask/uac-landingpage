@@ -26,6 +26,7 @@ The [guided tour](/getting-started/) saves as you go instead of using Apply/Canc
 
 - **Default View**: start the Launch page in Grid, List or Detail view.
 - **Launch Preview**: show the generated command on Install and in protocol settings.
+- **Move originals to the system bin by default** (**1.2.1 or later**): preselect **Move original to bin** in import dialogs. Off initially; each import can override the checkbox without changing the saved default. Linked-library originals, UAC-managed files and archives with unimported contents are kept. See [source cleanup](/guides/mod-files/#move-the-original-to-the-system-bin) for details.
 
 ### Connections
 

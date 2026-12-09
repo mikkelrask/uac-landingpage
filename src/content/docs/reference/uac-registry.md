@@ -21,6 +21,14 @@ You still need the appropriate base game and engine registered locally. A source
 
 The Launch search also finds online Registry results alongside local protocols and catalogue files. This explicit search is separate from the automatic lookup setting below.
 
+### Individual mod downloads
+
+When a mod download is added to the catalogue, its completion notification offers **Create Protocol** (**1.2.1 or later**). Choose it to open Configuration with that mod and its known dependencies. Give the setup a label, review its settings, then save it. A download that reuses an existing catalogue entry can offer that entry too.
+
+Downloaded ZIP, RAR and 7z packages first open the archive importer. Choose which contents to import, or keep a supported archive as-is. After a successful import, its notification offers the protocol action for the imported files. The importer also has optional [source cleanup](/guides/mod-files/#move-the-original-to-the-system-bin).
+
+The protocol action remains in the header's **Notifications** history after the popup closes. Browsing, downloading and using this action do not require enabling automatic Registry Lookup.
+
 ## Recognise files during import
 
 Enable **Settings → General → Registry Lookup**, then **Apply Changes**. You can also choose it during guided setup. It is off by default.

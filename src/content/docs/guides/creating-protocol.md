@@ -9,12 +9,15 @@ Before starting, register a [source port](/guides/source-ports/) and a compatibl
 
 ## Start with your files
 
-Choose either route:
+Choose a route:
 
 - Open **Install → Configuration** and click **Add files** to select catalogue entries in bulk. Search and category filters keep the picker manageable; selections survive filter changes while it stays open.
 - Open **Install → Mod Files**, tick your files and choose **Create Protocol** to prefill Configuration.
+- After importing files or adding a Registry mod, choose **Create Protocol** in its success notification (**1.2.1 or later**). The action also stays available in the header's **Notifications** history after the popup closes.
 
 If a file is not in your catalogue, choose **Add file from disk** in the picker. **Import and add** uses the regular import dialogs, including unpacking or keeping supported archives as-is. See [Add Mod Files](/guides/mod-files/).
+
+The notification route uses the files from that import, including known dependencies, rather than an unrelated selection in the Mod Files table. It opens the form for review and does not immediately save or launch a protocol.
 
 ## Review the protocol
 

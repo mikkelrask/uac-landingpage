@@ -20,7 +20,7 @@ New supported non-ZIP files are selected by default. Files whose identical conte
 
 The scanner recognises WAD, PK3, PK7, IPK3, DEH, BEX and ZIP files. RAR and 7z packages are skipped; use the [regular importer](/guides/mod-files/#compressed-downloads-unpack-or-keep-as-is) for those.
 
-After adding files, select them in the Mod Files table and choose **Create Protocol**, or choose them through **Add files** on Configuration.
+After adding files, choose **Create Protocol** in the success notification (**1.2.1 or later**) to prepare a setup with that import. The action also remains in **Notifications** history. You can still select files in the Mod Files table and choose **Create Protocol**, or choose them through **Add files** on Configuration.
 
 ## ZIP files
 
@@ -59,6 +59,8 @@ Replacing a file in place does not silently upgrade existing protocols. They ref
 ## Remove a file or library
 
 Deleting a linked catalogue entry removes its registration and leaves the original file alone. **Unlink library** removes that library and its associated catalogue entries, without deleting the source folder or files. Protocols relying on those entries may need their files resolved afterwards.
+
+**Delete selected** in Mod Files can remove several registrations at once. If a selection mixes linked and managed files, its optional disk deletion applies only to managed files. The [import cleanup preference](/guides/mod-files/#move-the-original-to-the-system-bin) also leaves linked-library originals untouched.
 
 ## Storage and sharing
 

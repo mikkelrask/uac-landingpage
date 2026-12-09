@@ -31,6 +31,8 @@ A **protocol** is a saved launch setup: base game, engine, mod files and order.
 
 See [Creating a Protocol](/guides/creating-protocol/) for artwork, save paths, isolated configs and testing. You can also select files under **Mod Files** and choose **Create Protocol** to prefill the form.
 
+In **1.2.1 or later**, imports and Registry mod downloads also offer **Create Protocol** in their success notification. Use it to start with those files, or find the action later in the header's **Notifications** history.
+
 Already have a collection? [Link an existing library](/guides/linked-libraries/) without copying its files. Looking for a prepared setup? Browse [UAC Registry](/reference/uac-registry/) or [import a shared protocol](/guides/sharing-protocols/).
 
 ## Launch and find your games
