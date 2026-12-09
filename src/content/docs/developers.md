@@ -50,7 +50,7 @@ npm run libraries:smoke
 npm run header:smoke
 ```
 
-These tools use disposable profiles and fixture APIs rather than modifying the real collection. They check actual built-renderer behaviour, including settings drafts, bulk imports, linked-library recovery and responsive navigation. See each script in `tools/` for screenshot output variables and its scope. The translation workflow has separate `i18n:*` scripts; do not assume an implemented locale selector is enabled in the release UI.
+These tools use disposable profiles and fixture APIs rather than modifying the real collection. They check actual built-renderer behaviour, including settings drafts, bulk deletion, source-cleanup choices, notification/history handoffs, linked-library recovery and responsive navigation. See each script in `tools/` for screenshot output variables and its scope. The translation workflow has separate `i18n:*` scripts; do not assume an implemented locale selector is enabled in the release UI.
 
 ## Architecture
 
@@ -69,6 +69,7 @@ src/
 │           ├── protocols.ts         Protocol JSON persistence
 │           ├── mod-catalog.ts       Catalogue, WAD and config operations
 │           ├── mod-file-copy.ts     Shared managed-copy naming/collisions
+│           ├── import-cleanup.ts    Verified source cleanup through the system bin
 │           ├── local-libraries.ts   Scan jobs, selected additions and relinking
 │           ├── library-paths.ts     Root/path validation, availability and cache
 │           ├── library-enrichment.ts Registry metadata and manual-edit protection
@@ -127,11 +128,27 @@ Use storage APIs instead of editing JSON while the app runs. Preserve existing c
 
 Both the Configuration picker and Mod Files **Create Protocol** action use this resolver. The latter hands files to Configuration for review. Keep selection stable across filters, preserve the order of selection, and avoid re-registering catalogue files when saving a protocol.
 
+Import success notifications use the same selection boundary through `lib/install/createProtocolFromFiles.ts`. A persisted `create-protocol` notification action stores catalogue IDs, resolves current entries when used, then stages the result before navigating to Install. It can be replayed after the popup closes or the renderer restarts. A failed resolution leaves the current page and draft intact. Imports into an existing protocol use **Import and add** instead of offering a second protocol.
+
+### Bulk deletion
+
+Bulk deletion processes only the explicitly selected IDs. It must not expand the protocol selection resolver's dependencies into additional deletion targets. The backend deduplicates IDs, serializes the mutation and writes the catalogue once; missing IDs and each managed file's disk outcome are returned separately.
+
+Catalogue-only removal is the default. Disk deletion is a separate explicit choice, and persisted linked-storage identity protects library originals even when their library is unavailable. A failed disk deletion can still remove the catalogue entry, so the UI reports the partial result and refreshes the catalogue/search caches. A failed request retains the selection for review and retry.
+
 ### Managed imports
 
 Regular files and archive import paths share managed-copy logic. Preserve an available original filename, reuse matching content and append a content hash only when another file owns the destination name. Existing hash-named files are not renamed. Destination reservation and exclusive creation protect existing files during collisions and concurrent copies.
 
 Base-WAD imports have a separate naming policy and still append their hash. Do not apply a mod-filename change to WAD storage accidentally.
+
+### Optional source cleanup
+
+`trashOriginalsByDefault` starts false and preselects a checkbox in import dialogs. It does not authorize backend cleanup by itself: each request must explicitly set the boolean `trashOriginal`. Per-import changes are not persisted to settings.
+
+`storage/import-cleanup.ts` verifies the saved managed copies before calling Electron's `shell.trashItem`. It protects linked-library roots, managed files, catalogue-referenced sources and unsafe source identities. Sources changed during import or copies that cannot be verified are kept. Bin failures are returned as cleanup results without turning a successful import into a failed one; there is no permanent-delete fallback.
+
+Archive cleanup is tied to server-recorded scan provenance and the source's identity/stat snapshot. The full scanned selection must have been imported without skipped contents or launch scripts. The renderer disables cleanup for partial extraction, and the backend independently enforces it. Importing an archive as-is follows the regular managed-copy path.
 
 ### Linked libraries
 
@@ -156,11 +173,14 @@ The API supports the desktop app; it is not a stable public or hosted API. Use [
 ### Catalogue and archive import
 
 - `GET/POST /api/mod-files/catalog`, `PUT/DELETE /api/mod-files/catalog/:id`
+- `POST /api/mod-files/catalog/bulk-delete` with `fileIds` and an optional `deleteFile` boolean, default false
 - `POST /api/mod-files/hash`, `GET /api/mod-files/catalog/search`
 - `POST /api/mod-files/selection` with `fileIds` for ordered bulk resolution
 - `POST /api/mod-files/archive-scan`, `POST /api/mod-files/archive-import`
 
 The archive endpoints handle supported compressed formats through one workflow; legacy separate unzip/unrar endpoints are not the current interface.
+
+Catalogue additions accept the optional boolean `trashOriginal`; their `AddModFileResult` can include `sourceCleanup`. Archive-import requests with an explicit `trashOriginal` field return `{ files, sourceCleanup? }`; callers omitting it retain the legacy file-array response. Cleanup outcomes are `trashed`, `kept` or `failed`, with a reason where applicable. Keep this request option out of persisted file metadata.
 
 ### Linked libraries
 
