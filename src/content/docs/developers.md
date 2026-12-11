@@ -158,6 +158,16 @@ Scans preview eligible files, use cached identities where valid, and add only co
 
 Rescanning can enrich existing linked entries when lookup is enabled. Registry metadata provenance/manual overrides prevent subsequent enrichment from overwriting edits, including empty values. Keep Registry failures separate from valid lookup misses. Unlinking/removing linked entries must never delete source files.
 
+### Protocol configs
+
+`shared/protocol-config.ts` resolves the explicit config choice and deduplicates template candidates by content hash. New protocols automatically select a sole compatible template, require a choice when several match, and use shared settings when none match. Included protocol settings are selected explicitly on import. Mod load order must not decide config precedence or merge templates.
+
+`useProtocolConfig.ts` shares a prepared working copy across test launches, external editing, saving and exporting. Existing private configs default to `keep`; changing the mod list does not reseed them. `storage/protocol-configs.ts` copies current settings or a template, or creates an empty fresh config. Working filenames derive from the protocol title and use collision-safe numeric suffixes. Automatic save-folder suggestions use a separate reservation mechanism in `storage/protocol-names.ts`; manually entered save paths remain explicit choices.
+
+Protocol records carry `protocolConfig` for the active working file and `configHistory` for replaced private configs. Replacements create a new working file rather than overwriting the old one. The editor can restore the previous file and save that selection. Family-labelled configs must match the selected source-port family. Launch requires the active file to exist and rejects an additional `-config` in base-game or protocol arguments.
+
+`storage/config-drafts.ts` tracks newly created draft assets and serializes preparation, reference saves and cleanup. Releasing a draft or recovering drafts after restart removes only tracked, unreferenced files. Saved protocols, config history, catalogue templates and active game sessions protect referenced files. `services/configSessions.ts` tracks actual `-config` arguments, including Test sessions, and persists PID markers for games that outlive the launcher. Snapshot export must wait for the config to be idle and fail if its active file cannot be read.
+
 ## Local HTTP API
 
 The API supports the desktop app; it is not a stable public or hosted API. Use [the current routes](https://github.com/mikkelrask/uaclaunchcontrol/blob/main/src/main/server/routes.ts), shared types and renderer client for exact payloads. The groups below are an orientation, not an exhaustive generated contract.
@@ -202,7 +212,14 @@ Catalogue additions accept the optional boolean `trashOriginal`; their `AddModFi
 
 ### Configs, artwork and search
 
-Config routes include blank/copy-for-protocol, hash/upload and read/write-by-key operations under `/api/configs`. Artwork uses upload/import/content routes under `/api/screenshots`, and stored images are served under `/images/:fileName`.
+Config operations under `/api/configs` include:
+
+- `POST /api/configs/prepare` to create a private working copy from the selected starting point
+- `POST /api/configs/snapshot` to read and hash an idle active config for export
+- `POST /api/configs/drafts/release` to release a form's tracked config draft
+- Existing blank/copy-for-protocol, hash/upload and read/write-by-key operations
+
+Artwork uses upload/import/content routes under `/api/screenshots`, and stored images are served under `/images/:fileName`.
 
 Search routes include `/api/search/registry` and `/api/search/idgames`, with idgames download/import operations. Native file selection is also exposed through `/api/dialog/open`. Preserve literal-route precedence when adding routes near parameterised handlers.
 
@@ -218,9 +235,13 @@ The embedded Registry frontend hands protocol JSON to the app through a `uac-ins
 
 ## Protocol interchange
 
-Current JSON exports use `format: "uac-modpack"` and version `"1.1"`. The ordered `files` array carries content hashes/URLs; order is its array position, not catalogue dependency metadata. Readable referenced config contents and local artwork can be embedded. Binaries, IWADs, engines and linked roots are not bundled.
+Exports are readable JSON with a `.uac-protocol` extension, `format: "uac-modpack"` and document version `"1.3"`. `lib/install/protocolDocument.ts` validates the document; supported 1.x documents can arrive through either `.uac-protocol` or legacy `.json` files and Registry handoffs. The document version is separate from the desktop app's release version.
 
-`useExportModpack.ts`, `applyModpackImport.ts`, `useJsonDrop.ts` and their tests define the current behaviour. Keep missing entries interleaved with matched files in the exported order. A hash-pinned missing file must not be satisfied by a same-named different version. The BAT parser reads recognised launch information rather than executing the script.
+The ordered `files` array carries content hashes/URLs; order is its array position, not catalogue dependency metadata. `lib/protocolExport.ts` snapshots the active private working file into `configs`, keyed by its current content hash, and references it from `game.protocolConfig`. It includes source-port family/version and local artwork, but omits starter templates, config history, shared engine settings, save directories, binaries, IWADs, engines and linked roots. An unreadable or busy active config fails export instead of producing an incomplete setup.
+
+`applyModpackImport.ts` imports the included config as a template and explicitly selects it for a new private working copy. A referenced config without embedded contents fails import. Legacy per-file config references still become template candidates. Engine matching prefers an enabled exact family/version match; a fallback sets a review notice. The player can change the config choice under Advanced before creating the protocol.
+
+`useExportModpack.ts`, `lib/protocolExport.ts`, `applyModpackImport.ts`, `useJsonDrop.ts` and their tests define this behaviour. Keep missing entries interleaved with matched files in the exported order. A hash-pinned missing file must not be satisfied by a same-named different version. The BAT parser reads recognised launch information rather than executing the script.
 
 ## Contribution conventions
 

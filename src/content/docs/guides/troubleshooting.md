@@ -51,6 +51,32 @@ Acquire the correct versions through the offered download/source links, or use *
 
 For an offline linked file, reconnect or relink the library first. See [Sharing and Importing Protocols](/guides/sharing-protocols/#resolve-missing-files).
 
+## The config choice needs attention
+
+Expand **Advanced → Source port config**. If several compatible templates are available, choose one or another starting config before testing or saving. Load order does not select or merge templates.
+
+If copying your current source-port settings finds no file or several files, use **Import config…** to select the settings file you use, or choose **Fresh private config (source port defaults)**. Choose the intended engine before importing.
+
+A template or saved private config labelled for another source-port family needs a matching engine or a compatible replacement config. Changing the engine does not convert the settings. See [Protocol Configs](/guides/protocol-configs/).
+
+## Settings changed in another protocol
+
+Protocols using **Use shared source port settings** use the engine's normal settings. Changes can carry over to other protocols using them. To separate a setup, open **Adjust → Advanced** and choose a private copy, template, imported config or fresh private config, then **Save Changes**.
+
+Adding a mod with a template does not replace an existing private config. Choose the template explicitly if you want to start from it. After replacing a private config, **Restore previous config** can recover the previous file; save the restored selection.
+
+## A private config is missing or conflicts with launch parameters
+
+Restore the missing file from a backup or choose a replacement under **Adjust → Advanced → Source port config**, then save. Launch stops if the private file is missing rather than silently switching settings. Use **Show in folder** to check its location.
+
+Remove a manually entered `-config` argument from the base game's arguments or the protocol's launch parameters when using a private config. The app supplies that argument. Enable **Launch Preview** in Settings to inspect it.
+
+## A protocol export cannot include its settings
+
+Close every game using that private config, including **Test** sessions, and retry **Adjust → More → Export protocol…** after the engine exits. The engine may save its latest settings only on exit.
+
+If the active config is missing or unreadable, restore it or choose a replacement before exporting. A shared-settings protocol has no private config to include; first create and save a private copy if you want to share your tuned settings. See [Sharing and Importing Protocols](/guides/sharing-protocols/).
+
 ## The original was not moved to the bin
 
 Source cleanup is off by default. Select **Move original to bin** in the import dialog, or save its default under **Settings → General → Launch behaviour**. The setting preselects the checkbox; you can still turn it off for an individual import.

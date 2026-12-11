@@ -25,7 +25,7 @@ The [guided tour](/getting-started/) saves as you go instead of using Apply/Canc
 ### Launch behaviour
 
 - **Default View**: start the Launch page in Grid, List or Detail view.
-- **Launch Preview**: show the generated command on Install and in protocol settings.
+- **Launch Preview**: show the generated command on Install and in protocol settings, including the private `-config` path once its working file is prepared. Before preparation, the preview indicates that a private config is pending.
 - **Move originals to the system bin by default** (**1.2.1 or later**): preselect **Move original to bin** in import dialogs. Off initially; each import can override the checkbox without changing the saved default. Linked-library originals, UAC-managed files and archives with unimported contents are kept. See [source cleanup](/guides/mod-files/#move-the-original-to-the-system-bin) for details.
 
 ### Connections
@@ -52,6 +52,8 @@ Use **Browse…** to select a folder, or **Edit path** to type one and **Done** 
 Changing **WAD Assets** scans the new folder when you apply. Finish and save base-game edits before changing this path; the rescan replaces the draft WAD list.
 
 Changing **Mod configurations** is not how you register an existing mod collection without copying it. Use [linked libraries](/guides/linked-libraries/) for that.
+
+Source-port templates and private working configs are stored separately in `~/.config/uac/data/cfgs/`. Include that directory when backing up protocol settings. Choose each protocol's config under **Advanced → Source port config**; see [Protocol Configs](/guides/protocol-configs/).
 
 **Application Ini** shows the application's configuration location. It is read-only here.
 

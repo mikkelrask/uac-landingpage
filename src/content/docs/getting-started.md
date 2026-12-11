@@ -26,10 +26,10 @@ A **protocol** is a saved launch setup: base game, engine, mod files and order.
 1. Open **Install → Configuration** or press `i` while not typing in a field.
 2. Enter a **Label**.
 3. Choose **Add files** to select catalogue entries. For new files, use **Add file from disk → Import and add**.
-4. Review the file order and expand **Advanced** to check your base WAD and source port.
+4. Review the file order and expand **Advanced** to check your base WAD, source port and config choice. If several compatible templates are offered, choose one or another starting config.
 5. Click **Create Protocol**.
 
-See [Creating a Protocol](/guides/creating-protocol/) for artwork, save paths, isolated configs and testing. You can also select files under **Mod Files** and choose **Create Protocol** to prefill the form.
+See [Creating a Protocol](/guides/creating-protocol/) for artwork, save paths and testing, and [Protocol Configs](/guides/protocol-configs/) to keep a setup's engine and mod settings private. You can also select files under **Mod Files** and choose **Create Protocol** to prefill the form.
 
 In **1.2.1 or later**, imports and Registry mod downloads also offer **Create Protocol** in their success notification. Use it to start with those files, or find the action later in the header's **Notifications** history.
 

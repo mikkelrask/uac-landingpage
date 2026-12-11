@@ -7,21 +7,29 @@ A protocol export describes a setup so another player can recreate it with match
 
 ## Export a protocol
 
-On Launch, open the protocol's **Adjust** dialog and choose **Export JSON**. The app downloads a `.json` file that you can share.
+Close the game, then on Launch open the protocol's **Adjust** dialog and choose **More → Export protocol…**. The app downloads a `.uac-protocol` file containing readable JSON.
 
-The export includes the protocol's label, description, base-game identifier, engine name, launch parameters and ordered mod references. Each mod reference carries its content hash and available source URL. Referenced config contents and local cover artwork are embedded when the app can read them; remote artwork URLs remain links.
+The export includes the protocol's label, description, base-game identifier, engine name/family/version, launch parameters and ordered mod references. Each mod reference carries its content hash and available source URL. Local cover artwork is embedded; remote artwork URLs remain links.
+
+If the protocol uses a private config, its active working file is embedded as a snapshot, including engine and mod settings saved during play. Starter templates and config history are not bundled. If that active file cannot be read, export fails so you can resolve the problem before sharing. The app also blocks a snapshot while that config is in use by a game launched through UAC.
+
+Protocols using shared source-port settings do not include those settings. To share your tuned setup, first choose a private copy under **Advanced → Source port config**, test it, close the game and save. See [Protocol Configs](/guides/protocol-configs/).
 
 It does not package mod binaries, base-game WADs, engines, savegames or linked-library roots. An export is a recipe for a setup, not a self-contained game download. It also does not replace a backup of your collection or saved games.
 
 ## Import a shared protocol
 
 1. Open **Install → Configuration**.
-2. Drop the exported JSON onto the page.
+2. Drop the `.uac-protocol` file onto the page. Legacy `.json` protocol exports still import.
 3. Review the prefilled details and mod order.
-4. Check the selected base game and source port against what you have installed.
+4. Check the selected base game and source port against what you have installed. Review the included settings under **Advanced → Source port config**.
 5. Resolve missing files, then choose **Create Protocol**.
 
-Files already in your catalogue are matched by content hash, regardless of whether they are managed or linked. Their positions in the exported load order are preserved. Engine and base-game choices are matched to local registrations, so review them rather than assuming an identical installation on both machines.
+Files already in your catalogue are matched by content hash, regardless of whether they are managed or linked. Their positions in the exported load order are preserved. Engine matching prefers the exported family and version among enabled local entries. If it falls back to another engine/version, the form asks you to review **Advanced**. Base-game choices are also matched to local registrations.
+
+When settings are included, **Included settings: …** is selected by default as the starting point for your own private working copy. The Advanced summary shows whether those settings are selected. You can instead choose your own engine settings, import a config, start fresh or use shared settings. Included settings labelled for another source-port family require a matching engine or a compatible replacement config.
+
+An import that references a config without including its contents cannot recreate those settings. Ask the sender for a new export, or import the original config separately when preparing the setup.
 
 Importing prefills the form; it does not immediately create or launch a protocol. The [in-app Registry](/reference/uac-registry/#discover-and-install) uses the same review-before-create flow.
 
@@ -45,4 +53,4 @@ Relative file paths are resolved from the batch file's location. Review all reso
 
 ## Before sharing
 
-Test the protocol and make sure its order and source URLs identify the intended versions. Tell recipients which base game and source port/version they need. Check the settings templates you attach, since their contents can be included in the exported JSON.
+Test the protocol and make sure its order and source URLs identify the intended versions. Close the game so it can finish saving its settings, and tell recipients which base game and source port/version they need. Review the active private config before exporting: its contents are included in the shared file.

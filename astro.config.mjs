@@ -44,6 +44,7 @@ export default defineConfig({
 						{ label: "Manage Source Ports", slug: "guides/source-ports" },
 						{ label: "Downloading Source Ports", slug: "guides/downloading-source-ports" },
 						{ label: "Creating a Protocol", slug: "guides/creating-protocol" },
+						{ label: "Protocol Configs", slug: "guides/protocol-configs" },
 						{ label: "Add Mod Files", slug: "guides/mod-files" },
 						{ label: "Linked Libraries", slug: "guides/linked-libraries" },
 						{ label: "Sharing and Importing Protocols", slug: "guides/sharing-protocols" },

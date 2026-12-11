@@ -76,7 +76,9 @@ The table action prepares the form; it does not immediately create or launch a p
 
 ## Editing and removing catalogue entries
 
-Use a row's edit action to change its metadata, source URL, dependency order or settings template. A settings template can seed a private configuration for new protocols containing the file; it does not update every existing protocol when edited.
+Use a row's edit action to change its metadata, source URL, dependency order or settings template. Under **Attach configuration template (optional)**, choose a settings file, give it a **Template name**, and set its **Intended source port** if known. **Source port unspecified** leaves compatibility for the player to check.
+
+A template is a starting point for a protocol's private working config. One compatible template is selected automatically for a new protocol; several compatible templates require an explicit choice under **Advanced → Source port config**. They are not merged or applied by load order. Editing a template does not update existing working configs. See [Protocol Configs](/guides/protocol-configs/) for importing, choosing and replacing settings.
 
 Mark a **Sidecar** when a file is intended to accompany another mod. This helps describe the collection; still follow the mod author's compatibility instructions and review which files you select.
 
