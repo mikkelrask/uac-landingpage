@@ -35,7 +35,7 @@ Map packs and expansions are not necessarily standalone base games. Add their PW
 
 See the project's [download and compatibility descriptions](https://freedoom.github.io/download.html) for details.
 
-You can download these inside the app through **Settings → Base games** or the guided tour's **Base games** step. Choose **FreeDoom (Phase 1 + 2)** or **FreeDM**. The app verifies the files and installs them in your configured WAD Assets directory.
+You can download these inside the app through **Settings → Base games** or Quick Setup's **Base games** step. Choose **FreeDoom (Phase 1 + 2)** or **FreeDM**. The app verifies the files and installs them in your configured WAD Assets directory.
 
 ## Add the WADs to UAC Launch Control
 

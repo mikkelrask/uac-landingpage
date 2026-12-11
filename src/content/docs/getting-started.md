@@ -1,11 +1,11 @@
 ---
 title: Getting Started
-description: Use guided setup, create your first protocol, and launch your game.
+description: Use Quick Setup, create your first protocol, and launch your game.
 ---
 
 [Install UAC Launch Control](/installation/), then open it. To play, you need a compatible source port, base-game data and any mods you want to use.
 
-## Guided setup
+## Quick Setup
 
 On first launch, **Welcome to Mars** offers a short setup flow:
 
@@ -15,9 +15,9 @@ On first launch, **Welcome to Mars** offers a short setup flow:
 4. **UAC Registry**: optionally enable metadata lookup and contributions. It is off by default.
 5. **All set!**: review the summary and finish.
 
-The tour saves choices as you go. **Skip setup** finishes with the choices already made; it is not an undo button. Reopen it later through the navigation menu's **Guided Tour** action.
+Quick Setup saves choices as you go. **Skip setup** finishes with the choices already made; it is not an undo button. Reopen it later through the navigation menu's **Quick Setup** action.
 
-The tour prepares the essentials; you create your first protocol afterwards. If you skip an engine or base game, add it later using [Manage Source Ports](/guides/source-ports/) and [Add a Base Game WAD](/guides/base-game-wad/). Settings uses **Apply Changes** and **Cancel**, unlike the tour's automatic saving.
+Quick Setup prepares the essentials; you create your first protocol afterwards. If you skip an engine or base game, add it later using [Manage Source Ports](/guides/source-ports/) and [Add a Base Game WAD](/guides/base-game-wad/). Settings uses **Apply Changes** and **Cancel**, unlike Quick Setup's automatic saving.
 
 ## Create your first protocol
 

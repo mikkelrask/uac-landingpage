@@ -31,7 +31,7 @@ The protocol action remains in the header's **Notifications** history after the 
 
 ## Recognise files during import
 
-Enable **Settings → General → Registry Lookup**, then **Apply Changes**. You can also choose it during guided setup. It is off by default.
+Enable **Settings → General → Registry Lookup**, then **Apply Changes**. You can also choose it during Quick Setup. It is off by default.
 
 When adding a file through the normal or archive importer, the app looks up its content hash. A match can supply metadata for you to review before confirming. You can change the name or other values to suit your collection.
 

@@ -5,7 +5,7 @@ description: Select mods, review their load order and engine settings, and save 
 
 A **protocol** combines a base game, source port, selected mod files and launch settings. Once saved, it appears on Launch so you can start that setup again without rebuilding its command.
 
-Before starting, register a [source port](/guides/source-ports/) and a compatible [base game WAD](/guides/base-game-wad/). The [guided setup](/getting-started/) can help with both.
+Before starting, register a [source port](/guides/source-ports/) and a compatible [base game WAD](/guides/base-game-wad/). [Quick Setup](/getting-started/#quick-setup) can help with both.
 
 ## Start with your files
 

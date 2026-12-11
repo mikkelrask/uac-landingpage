@@ -44,6 +44,6 @@ See the main [UAC Launch Control repository](https://github.com/mikkelrask/uacla
 
 ## Updating the guides
 
-Use the current application source and UI as the reference. Keep Getting Started tour-first, task guides focused on later actions/recovery, and Settings as the control reference. Player pages should explain Registry benefits and consent; protocol/API details belong in For Developers.
+Use the current application source and UI as the reference. Keep Getting Started focused on Quick Setup, task guides focused on later actions/recovery, and Settings as the control reference. Player pages should explain Registry benefits and consent; protocol/API details belong in For Developers.
 
 Add new pages to the sidebar in `astro.config.mjs`, preserve existing page URLs where possible, and verify internal fragments as well as page links. Screenshots in `public/` should show the current app and have descriptive alt text. Build with `pnpm build` before publishing. Release notes load from GitHub at runtime and do not need a copied changelog here.

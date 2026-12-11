@@ -9,11 +9,11 @@ A base-game WAD, or **IWAD**, supplies the game's core assets. Examples include 
 
 If you own the game, find its WAD in the installation files. See [Acquiring DOOM](/guides/acquiring-doom/) for where to look.
 
-To start with free game data, use **Settings → Base games** or the tour's **Base games** step:
+To start with free game data, use **Settings → Base games** or Quick Setup's **Base games** step:
 
 1. Choose **FreeDoom (Phase 1 + 2)** for the two single-player IWADs, or **FreeDM** for deathmatch data.
 2. Wait for the download and checksum verification.
-3. Choose a default base game. In Settings, save entry changes with **Apply Changes**; the tour saves automatically.
+3. Choose a default base game. In Settings, save entry changes with **Apply Changes**; Quick Setup saves automatically.
 
 Downloaded WADs are installed in your configured **WAD Assets** directory, not the temporary download workspace. Downloaded files remain even if you cancel Settings.
 

@@ -13,7 +13,7 @@ Edits across sections stay in a draft until you click **Apply Changes**. You can
 
 Downloads are separate operations: cancelling Settings does not remove downloaded engines or FreeDoom files. After downloading an engine in Settings, apply its new source-port entry before using it.
 
-The [guided tour](/getting-started/) saves as you go instead of using Apply/Cancel.
+[Quick Setup](/getting-started/#quick-setup) saves as you go instead of using Apply/Cancel.
 
 ## General
 

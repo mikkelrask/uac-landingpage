@@ -5,7 +5,7 @@ description: Use an existing mod collection without copying or renaming its file
 
 If you already maintain a mod collection, **linked libraries** let the catalogue reference files in those folders. The app reads and identifies selected files in place; it does not copy or rename the originals. You can link several folders and mix their files with managed imports in one protocol.
 
-Managed imports remain useful for new downloads and archives that need unpacking. Linking is optional and is not an extra required step in the guided tour.
+Managed imports remain useful for new downloads and archives that need unpacking. Linking is optional and is not an extra required step in Quick Setup.
 
 ## Add an existing library
 

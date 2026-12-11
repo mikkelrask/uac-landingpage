@@ -19,7 +19,7 @@ The picker offers compatible assets from recent GitHub releases, including older
 
 The Helion picker currently supports Windows and Linux. For other packages or a release the picker cannot offer, use the manual route below.
 
-The [guided tour](/getting-started/) also offers **Get Port**. Tour choices save automatically; the Apply Changes step above is specific to Settings.
+[Quick Setup](/getting-started/#quick-setup) also offers **Get Port**. Setup choices save automatically; the Apply Changes step above is specific to Settings.
 
 ## Download manually
 
