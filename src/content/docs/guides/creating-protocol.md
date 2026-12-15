@@ -19,6 +19,21 @@ If a file is not in your catalogue, choose **Add file from disk** in the picker.
 
 The notification route uses the files from that import, including known dependencies, rather than an unrelated selection in the Mod Files table. It opens the form for review and does not immediately save or launch a protocol.
 
+## Clone an existing protocol
+
+Use a protocol as a starting point when you want to try another mapset or keep a familiar mod stack with separate saves.
+
+1. Close the game so it can finish saving its settings.
+2. On **Launch**, open the protocol's **Adjust** dialog and choose **More → Clone protocol…**.
+3. The clone opens on **Install → Configuration**, ready to review. It includes the current editor state, including unsaved changes, without saving those changes to the original.
+4. Change the label, replace a mapset or adjust the setup as needed, then choose **Create Protocol**.
+
+The suggested label uses the next available number: **Ultimate Project Brutality (1)**, **Ultimate Project Brutality (2)**, and so on. You can rename it before creating it.
+
+Cloning carries over the description, artwork, base-game and source-port selection, launch parameters and ordered mod references. Existing catalogue files are reused. If the original uses a private config, its active settings are included and selected under **Advanced → Source port config** as the starting point for an independent working copy. Shared source-port settings are not bundled; review the config choice if you want to make those private. See [Protocol Configs](/guides/protocol-configs/).
+
+The original protocol stays untouched. The clone gets a fresh save folder; existing savegames, playtime and config history are not copied. Leaving the form without choosing **Create Protocol** does not save a new protocol.
+
 ## Review the protocol
 
 1. Enter a **Label**, the name displayed on Launch.
@@ -44,7 +59,7 @@ Use **Import config…**, **Open config** or **Show in folder** to prepare and e
 
 Use **Test** to try the current setup with its chosen config, close the game to return, and adjust it as needed. Click **Create Protocol** to save it to Launch. Saving retains the same working config used for testing, including settings saved by the engine. Preparing a form from catalogue selection does not save it until you use this final action.
 
-On Launch, choose **Launch** on its card. Use **Adjust** to change an existing protocol; **Save Changes** and **Launch** stay in the footer, with config controls under **Advanced** and export/delete actions under **More**. Existing private configs are kept unless you choose a replacement. See [Troubleshooting](/guides/troubleshooting/) if the game cannot find a file or engine.
+On Launch, choose **Launch** on its card. Use **Adjust** to change an existing protocol; **Save Changes** and **Launch** stay in the footer, with config controls under **Advanced** and clone/export/delete actions under **More**. Existing private configs are kept unless you choose a replacement. See [Troubleshooting](/guides/troubleshooting/) if the game cannot find a file or engine.
 
 Imports into the catalogue persist independently of this form. Leaving without creating a protocol does not undo an earlier **Import and add**.
 
