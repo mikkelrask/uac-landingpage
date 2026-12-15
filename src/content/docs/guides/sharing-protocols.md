@@ -19,9 +19,9 @@ It does not package mod binaries, base-game WADs, engines, savegames or linked-l
 
 ## Import a shared protocol
 
-1. Open **Install → Configuration**.
-2. Drop the `.uac-protocol` file onto the page. Legacy `.json` protocol exports still import.
-3. Review the prefilled details and mod order.
+1. Open **Install**.
+2. Click **Import Protocol…** beside **New Launch Protocol** and choose a `.uac-protocol` or legacy `.json` protocol export. The button is available above all three tabs; in narrow windows it sits below the heading. You can also drag a protocol file onto the page.
+3. The file picker opens **Configuration** after a successful import. Review the prefilled details and mod order.
 4. Check the selected base game and source port against what you have installed. Review the included settings under **Advanced → Source port config**.
 5. Resolve missing files, then choose **Create Protocol**.
 
